@@ -63,40 +63,40 @@ describe('link targets', () => {
   const doc = '/home/a/text.md'
 
   it('anchors and addresses', () => {
-    expect(resolveLink('#ziel%20hier', doc, null, files)).toEqual({ kind: 'anchor', anchor: 'ziel hier' })
-    expect(resolveLink('https://example.org', doc, null, files)).toEqual({ kind: 'external', url: 'https://example.org' })
-    expect(resolveLink('mailto:x@y.de', doc, null, files)).toEqual({ kind: 'external', url: 'mailto:x@y.de' })
+    expect(resolveLink('#ziel%20hier', doc, null, files, 'linux')).toEqual({ kind: 'anchor', anchor: 'ziel hier' })
+    expect(resolveLink('https://example.org', doc, null, files, 'linux')).toEqual({ kind: 'external', url: 'https://example.org' })
+    expect(resolveLink('mailto:x@y.de', doc, null, files, 'linux')).toEqual({ kind: 'external', url: 'mailto:x@y.de' })
   })
   it('relative, absolute, file:, with anchor', () => {
-    expect(resolveLink('andere.md#abschnitt', doc, null, files)).toMatchObject({ kind: 'file', path: '/home/a/andere.md', anchor: 'abschnitt', exists: true, markdown: true })
-    expect(resolveLink('./andere.md', doc, null, files)).toMatchObject({ path: '/home/a/andere.md', anchor: '' })
-    expect(resolveLink('/srv/doku/start.md', doc, null, files)).toMatchObject({ path: '/srv/doku/start.md', exists: true })
-    expect(resolveLink('file:///srv/doku/start.md#x', doc, null, files)).toMatchObject({ path: '/srv/doku/start.md', anchor: 'x' })
-    expect(resolveLink('bild.png', doc, null, files)).toMatchObject({ path: '/home/a/bild.png', exists: true, markdown: false })
-    expect(resolveLink('ordner', doc, null, files)).toMatchObject({ path: '/home/a/ordner', isDir: true, markdown: false })
+    expect(resolveLink('andere.md#abschnitt', doc, null, files, 'linux')).toMatchObject({ kind: 'file', path: '/home/a/andere.md', anchor: 'abschnitt', exists: true, markdown: true })
+    expect(resolveLink('./andere.md', doc, null, files, 'linux')).toMatchObject({ path: '/home/a/andere.md', anchor: '' })
+    expect(resolveLink('/srv/doku/start.md', doc, null, files, 'linux')).toMatchObject({ path: '/srv/doku/start.md', exists: true })
+    expect(resolveLink('file:///srv/doku/start.md#x', doc, null, files, 'linux')).toMatchObject({ path: '/srv/doku/start.md', anchor: 'x' })
+    expect(resolveLink('bild.png', doc, null, files, 'linux')).toMatchObject({ path: '/home/a/bild.png', exists: true, markdown: false })
+    expect(resolveLink('ordner', doc, null, files, 'linux')).toMatchObject({ path: '/home/a/ordner', isDir: true, markdown: false })
   })
   it('extension optional', () => {
-    expect(resolveLink('andere#abschnitt', doc, null, files)).toMatchObject({ path: '/home/a/andere.md', exists: true, anchor: 'abschnitt' })
-    expect(resolveLink('notiz', doc, null, files)).toMatchObject({ path: '/home/a/notiz.markdown', exists: true })
+    expect(resolveLink('andere#abschnitt', doc, null, files, 'linux')).toMatchObject({ path: '/home/a/andere.md', exists: true, anchor: 'abschnitt' })
+    expect(resolveLink('notiz', doc, null, files, 'linux')).toMatchObject({ path: '/home/a/notiz.markdown', exists: true })
   })
   it('typora-root-url as base', () => {
-    expect(resolveLink('seite.md', doc, '../static', files)).toMatchObject({ path: '/home/static/seite.md', exists: true })
-    expect(resolveLink('/seite', doc, '/home/static', files)).toMatchObject({ path: '/home/static/seite.md', exists: true })
+    expect(resolveLink('seite.md', doc, '../static', files, 'linux')).toMatchObject({ path: '/home/static/seite.md', exists: true })
+    expect(resolveLink('/seite', doc, '/home/static', files, 'linux')).toMatchObject({ path: '/home/static/seite.md', exists: true })
     // an existing absolute path wins over the root
-    expect(resolveLink('/srv/doku/start.md', doc, '/home/static', files)).toMatchObject({ path: '/srv/doku/start.md' })
+    expect(resolveLink('/srv/doku/start.md', doc, '/home/static', files, 'linux')).toMatchObject({ path: '/srv/doku/start.md' })
     // web root: files still relative to the document
-    expect(resolveLink('andere.md', doc, 'https://example.org', files)).toMatchObject({ path: '/home/a/andere.md' })
+    expect(resolveLink('andere.md', doc, 'https://example.org', files, 'linux')).toMatchObject({ path: '/home/a/andere.md' })
   })
   it('missing targets: what can be created', () => {
-    expect(resolveLink('neu.md#a', doc, null, files)).toMatchObject({ path: '/home/a/neu.md', exists: false, create: 'file', anchor: 'a' })
-    expect(resolveLink('unter/neu', doc, null, files)).toMatchObject({ path: '/home/a/unter/neu.md', folder: '/home/a/unter/neu', create: 'either' })
-    expect(resolveLink('neuer%20ordner/', doc, null, files)).toMatchObject({ path: '/home/a/neuer ordner', create: 'folder', isDir: true })
-    expect(resolveLink('fehlt.png', doc, null, files)).toMatchObject({ exists: false, create: null })
-    expect(resolveLink('/seite-neu', doc, '/home/static', files)).toMatchObject({ path: '/home/static/seite-neu.md', create: 'either' })
+    expect(resolveLink('neu.md#a', doc, null, files, 'linux')).toMatchObject({ path: '/home/a/neu.md', exists: false, create: 'file', anchor: 'a' })
+    expect(resolveLink('unter/neu', doc, null, files, 'linux')).toMatchObject({ path: '/home/a/unter/neu.md', folder: '/home/a/unter/neu', create: 'either' })
+    expect(resolveLink('neuer%20ordner/', doc, null, files, 'linux')).toMatchObject({ path: '/home/a/neuer ordner', create: 'folder', isDir: true })
+    expect(resolveLink('fehlt.png', doc, null, files, 'linux')).toMatchObject({ exists: false, create: null })
+    expect(resolveLink('/seite-neu', doc, '/home/static', files, 'linux')).toMatchObject({ path: '/home/static/seite-neu.md', create: 'either' })
   })
   it('relative paths need a saved document', () => {
-    expect(resolveLink('andere.md', null, null, files).kind).toBe('error')
-    expect(resolveLink('/srv/doku/start.md', null, null, files)).toMatchObject({ exists: true })
+    expect(resolveLink('andere.md', null, null, files, 'linux').kind).toBe('error')
+    expect(resolveLink('/srv/doku/start.md', null, null, files, 'linux')).toMatchObject({ exists: true })
   })
 })
 

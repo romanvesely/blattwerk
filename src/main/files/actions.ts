@@ -2,7 +2,7 @@
 
 import { existsSync } from 'node:fs'
 import { mkdir, rename, rm, writeFile, readdir, readFile, stat } from 'node:fs/promises'
-import { basename, dirname, extname, join, sep } from 'node:path'
+import { basename, dirname, extname, join, posix, sep } from 'node:path'
 import { homedir } from 'node:os'
 import type { ActionResult, FileAction } from './types'
 import { t } from '../../i18n'
@@ -20,7 +20,7 @@ export interface ActionDeps {
  */
 export function homeTrashDir(platform: NodeJS.Platform = process.platform, env: Record<string, string | undefined> = process.env, home = homedir()): string | null {
   if (platform === 'darwin' || platform === 'win32') return null
-  return join(env.XDG_DATA_HOME || join(home, '.local/share'), 'Trash')
+  return posix.join(env.XDG_DATA_HOME || posix.join(home, '.local/share'), 'Trash')
 }
 
 interface UndoStep {

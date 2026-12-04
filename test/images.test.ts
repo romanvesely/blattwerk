@@ -7,7 +7,7 @@ import { htmlImage, mdImage, setZoom, styleZoom, toggleSyntax, withDest, yamlVal
 
 const img = (part: Partial<Prefs['image']>): Prefs['image'] => ({ ...DEFAULT_PREFS.image, ...part })
 const target = (part: Partial<Prefs['image']>, more: Partial<TargetInput> = {}) =>
-  insertTarget({ image: img(part), yamlCopyTo: null, docPath: '/home/a/note.md', source: 'local', dataDir: '/cfg/images', home: '/home/a', ...more })
+  insertTarget({ image: img(part), yamlCopyTo: null, docPath: '/home/a/note.md', source: 'local', dataDir: '/cfg/images', home: '/home/a', platform: 'linux', ...more })
 
 describe('Target folder rules', () => {
   it('rules of the setting', () => {
@@ -41,9 +41,9 @@ describe('Target folder rules', () => {
     expect(target({ onInsert: 'assets', applyToLocal: true }, { yamlCopyTo: 'upload' })).toMatchObject({ kind: 'keep', notice: expect.stringContaining('Allow it first') })
   })
   it('folder paths and names', () => {
-    expect(folderPath('./', '/a/b.md')).toBe('/a')
-    expect(folderPath('./x/', '/a/b.md')).toBe('/a/x')
-    expect(folderPath('./x', null)).toBeNull()
+    expect(folderPath('./', '/a/b.md', '', 'linux')).toBe('/a')
+    expect(folderPath('./x/', '/a/b.md', '', 'linux')).toBe('/a/x')
+    expect(folderPath('./x', null, '', 'linux')).toBeNull()
     expect(freeName('a.png', (n) => ['a.png', 'a-2.png'].includes(n))).toBe('a-3.png')
     expect(dataFileName('image/jpeg', new Date(2026, 11, 3, 9, 5, 7))).toBe('image-20261203-090507.jpg')
     expect(urlFileName('https://example.org/x/Rosa%20Bild.png?s=1', null)).toBe('Rosa Bild.png')
@@ -52,7 +52,7 @@ describe('Target folder rules', () => {
 })
 
 describe('Building paths and escaping', () => {
-  const o = { docDir: '/home/a', rootDir: null, relative: true, dotSlash: false, escape: true }
+  const o = { docDir: '/home/a', rootDir: null, relative: true, dotSlash: false, escape: true, platform: 'linux' as const }
   it('relative preferred, ./ enforced', () => {
     expect(destPath('/home/a/assets/x.png', o)).toBe('assets/x.png')
     expect(destPath('/home/a/assets/x.png', { ...o, dotSlash: true })).toBe('./assets/x.png')
@@ -62,8 +62,8 @@ describe('Building paths and escaping', () => {
   })
   it('typora-root-url', () => {
     expect(destPath('/srv/www/img/x.png', { ...o, rootDir: '/srv/www' })).toBe('/img/x.png')
-    expect(rootDirOf('../static', '/home/a')).toBe('/home/static')
-    expect(rootDirOf('https://example.org', '/home/a')).toBeNull()
+    expect(rootDirOf('../static', '/home/a', 'linux')).toBe('/home/static')
+    expect(rootDirOf('https://example.org', '/home/a', 'linux')).toBeNull()
   })
   it('escaping', () => {
     expect(escapeDest('img/example file.png')).toBe('img/example%20file.png')
@@ -76,12 +76,12 @@ describe('Building paths and escaping', () => {
     expect(markdownDest('https://example.org/a b.png', o)).toBe('https://example.org/a%20b.png')
   })
   it('back to the file', () => {
-    expect(resolveDest('x%20y.png', '/home/a', null)).toEqual({ kind: 'file', path: '/home/a/x y.png' })
-    expect(resolveDest('<mein bild.png>', '/home/a', null)).toEqual({ kind: 'file', path: '/home/a/mein bild.png' })
-    expect(resolveDest('/img/x.png', '/home/a', '/srv/www')).toEqual({ kind: 'file', path: '/srv/www/img/x.png' })
-    expect(resolveDest('https://e.org/x.png', '/home/a', null)).toEqual({ kind: 'url', url: 'https://e.org/x.png' })
-    expect(resolveDest('file:///tmp/a%20b.png', null, null)).toEqual({ kind: 'file', path: '/tmp/a b.png' })
-    expect(resolveDest('x.png', null, null)).toEqual({ kind: 'other' })
+    expect(resolveDest('x%20y.png', '/home/a', null, 'linux')).toEqual({ kind: 'file', path: '/home/a/x y.png' })
+    expect(resolveDest('<mein bild.png>', '/home/a', null, 'linux')).toEqual({ kind: 'file', path: '/home/a/mein bild.png' })
+    expect(resolveDest('/img/x.png', '/home/a', '/srv/www', 'linux')).toEqual({ kind: 'file', path: '/srv/www/img/x.png' })
+    expect(resolveDest('https://e.org/x.png', '/home/a', null, 'linux')).toEqual({ kind: 'url', url: 'https://e.org/x.png' })
+    expect(resolveDest('file:///tmp/a%20b.png', null, null, 'linux')).toEqual({ kind: 'file', path: '/tmp/a b.png' })
+    expect(resolveDest('x.png', null, null, 'linux')).toEqual({ kind: 'other' })
   })
 })
 
@@ -95,14 +95,14 @@ describe('Upload output', () => {
     expect(parseUploadOutput('\x1b[32mhttps://x.org/a.png\x1b[0m\n', 1)).toEqual(['https://x.org/a.png'])
   })
   it('commands and templates', () => {
-    expect(uploaderCommand(img({ uploader: 'none' }), null)).toBeNull()
-    expect(uploaderCommand(img({ uploader: 'picgo' }), null)).toBe(`'picgo' upload`)
-    expect(uploaderCommand(img({ uploader: 'piclist', uploaderPath: '/opt/PicList' }), null)).toBe(`'/opt/PicList' upload`)
-    expect(uploaderCommand(img({ uploader: 'upgit' }), null)).toBe(`'upgit'`)
-    expect(uploaderCommand(img({ uploader: 'command', uploaderCommand: 'hoch --doc ${filepath} --name ${filename}' }), "/a/it's.md")).toBe(
+    expect(uploaderCommand(img({ uploader: 'none' }), null, 'linux')).toBeNull()
+    expect(uploaderCommand(img({ uploader: 'picgo' }), null, 'linux')).toBe(`'picgo' upload`)
+    expect(uploaderCommand(img({ uploader: 'piclist', uploaderPath: '/opt/PicList' }), null, 'linux')).toBe(`'/opt/PicList' upload`)
+    expect(uploaderCommand(img({ uploader: 'upgit' }), null, 'linux')).toBe(`'upgit'`)
+    expect(uploaderCommand(img({ uploader: 'command', uploaderCommand: 'hoch --doc ${filepath} --name ${filename}' }), "/a/it's.md", 'linux')).toBe(
       `hoch --doc '/a/it'\\''s.md' --name 'it'\\''s.md'`,
     )
-    expect(fullCommand('hoch', ['/a/b c.png'])).toBe(`hoch '/a/b c.png'`)
+    expect(fullCommand('hoch', ['/a/b c.png'], 'linux')).toBe(`hoch '/a/b c.png'`)
   })
 })
 
@@ -172,7 +172,7 @@ describe('Upload command per system', () => {
       args: ['/d', '/s', '/c', '""picgo" upload "C:\\a.png""'],
       verbatim: true,
     })
-    expect(shellCall('x', 'win32', undefined).file).toBe('cmd.exe')
+    expect(shellCall('x', 'win32', '').file).toBe('cmd.exe')
   })
 })
 

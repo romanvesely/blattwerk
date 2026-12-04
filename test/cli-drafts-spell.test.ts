@@ -11,15 +11,15 @@ describe('Command line', () => {
   const dirs = new Set(['/home/u/notizen', '/home/u'])
   const isDir = (p: string) => dirs.has(p)
   it('files (also missing ones), folders, dot, switches', () => {
-    const p = parseCli(['out/main/main.cjs', '--ozone-platform=wayland', 'a.md', 'neu/b.md', '.', 'notizen', '--new', '--reopen-file'], '/home/u', isDir)
+    const p = parseCli(['out/main/main.cjs', '--ozone-platform=wayland', 'a.md', 'neu/b.md', '.', 'notizen', '--new', '--reopen-file'], '/home/u', isDir, 'linux')
     expect(p.files).toEqual(['/home/u/a.md', '/home/u/neu/b.md'])
     expect(p.folders).toEqual(['/home/u', '/home/u/notizen'])
     expect(p.newWindow).toBe(true)
     expect(p.reopen).toBe(true)
   })
   it('without arguments the startup setting decides', () => {
-    expect(cliEmpty(parseCli(['--theme=github'], '/x', isDir))).toBe(true)
-    expect(cliEmpty(parseCli(['--new'], '/x', isDir))).toBe(false)
+    expect(cliEmpty(parseCli(['--theme=github'], '/x', isDir, 'linux'))).toBe(true)
+    expect(cliEmpty(parseCli(['--new'], '/x', isDir, 'linux'))).toBe(false)
   })
 })
 
