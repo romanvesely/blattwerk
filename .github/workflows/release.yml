@@ -24,7 +24,8 @@ jobs:
       - run: npm ci
       - name: Check that the tag matches the version
         shell: bash
-        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+        # a release candidate tag (v1.2.3-rc.1) builds the packages of version 1.2.3
+        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME%-rc.*}"
       - name: Package
         if: runner.os != 'macOS'
         run: npm run package
@@ -67,4 +68,6 @@ jobs:
       - name: Draft release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --draft --title "blattwerk ${GITHUB_REF_NAME#v}" --generate-notes
+        run: |
+          case "$GITHUB_REF_NAME" in *-rc.*) pre=--prerelease ;; *) pre= ;; esac
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --draft $pre --title "blattwerk ${GITHUB_REF_NAME#v}" --generate-notes
