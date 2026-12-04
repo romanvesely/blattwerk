@@ -81,10 +81,15 @@ test('Smart punctuation while typing and only in the display, without a restart'
 test('Whitespace like standard Markdown only in the display', async ({}, info) => {
   const page = await start(info, 'a  b\nc\n\nzweiter')
   const ws = () => page.evaluate(() => getComputedStyle(document.querySelector('#write p')!).whiteSpace)
+  const first = page.locator('#write p').first()
+  // start() pressed Control+End: wait until it arrived, then put the cursor into the first paragraph
+  await expect(first).not.toHaveClass(/md-focus/)
+  await first.click()
+  await expect(first).toHaveClass(/md-focus/)
   expect(await ws()).not.toBe('normal')
   await set(page, 'markdown.whitespaceWriting', 'collapse')
   await expect(page.locator('#write')).toHaveClass(/bw-ws-collapse/)
-  // the block with the cursor keeps its spaces while typing: cursor into the second paragraph
+  // the block with the cursor keeps its spaces while typing; with the cursor in the second paragraph the first collapses
   expect(await ws()).not.toBe('normal')
   await page.keyboard.press('Control+End')
   await expect.poll(ws).toBe('normal')
