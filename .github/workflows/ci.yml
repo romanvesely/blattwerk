@@ -3,6 +3,8 @@ name: CI
 on:
   push:
     branches: [main]
+    # texts, pictures and the other workflows change nothing that is tested here
+    paths-ignore: ['**.md', 'docs/**', 'site/**', '.github/workflows/release.yml', '.github/workflows/pages.yml']
   pull_request:
   # by hand, on any branch, for one system or all:
   # gh workflow run ci.yml --ref <branch> -f os=windows-latest
