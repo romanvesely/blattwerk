@@ -1,13 +1,11 @@
 name: Pages
 
+# by hand only for now: Pages needs a public repository (or a paid plan). Once Pages is set up,
+# add the push trigger back:
+#   push:
+#     branches: [main]
+#     paths: ['site/**', 'docs/images/**', 'build/icon.svg', '.github/workflows/pages.yml']
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'site/**'
-      - 'docs/images/**'
-      - 'build/icon.svg'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:

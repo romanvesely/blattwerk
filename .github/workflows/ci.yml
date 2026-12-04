@@ -2,7 +2,17 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
+  # by hand, on any branch, for one system or all:
+  # gh workflow run ci.yml --ref <branch> -f os=windows-latest
+  workflow_dispatch:
+    inputs:
+      os:
+        description: System to run on
+        type: choice
+        options: [all, ubuntu-24.04, macos-latest, windows-latest]
+        default: all
 
 permissions:
   contents: read
@@ -13,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-latest, windows-latest]
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.os != 'all' && format('["{0}"]', inputs.os) || '["ubuntu-24.04", "macos-latest", "windows-latest"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       # the corpus tests compare bytes: keep LF line endings on Windows
