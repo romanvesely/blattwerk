@@ -17,7 +17,8 @@ const exportDir = () => join(cacheDir(), 'export')
 const MAX_IMAGE_PX = 16384
 let counter = 0
 
-async function withPage<T>(html: string, width: number, fn: (win: BrowserWindow) => Promise<T>): Promise<T> {
+/** `offscreen`: render without a window surface; a hidden window does not paint under software rendering, so a capture waits forever. */
+async function withPage<T>(html: string, width: number, fn: (win: BrowserWindow) => Promise<T>, offscreen = false): Promise<T> {
   const dir = exportDir()
   mkdirSync(dir, { recursive: true })
   const file = join(dir, `page-${process.pid}-${++counter}.html`)
@@ -27,7 +28,7 @@ async function withPage<T>(html: string, width: number, fn: (win: BrowserWindow)
     width,
     height: 1000,
     useContentSize: true,
-    webPreferences: { javascript: false, sandbox: true, contextIsolation: true, backgroundThrottling: false },
+    webPreferences: { javascript: false, sandbox: true, contextIsolation: true, backgroundThrottling: false, offscreen },
   })
   try {
     await win.loadFile(file)
@@ -64,5 +65,5 @@ export const electronPage: PageRenderer = {
       } finally {
         dbg.detach()
       }
-    }),
+    }, true),
 }
