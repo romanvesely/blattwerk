@@ -52,6 +52,9 @@ describe('Pandoc arguments', () => {
   })
 })
 
+// the fake Pandoc is a shell script; Windows starts only real programs (pandoc.exe) without a shell
+const posixOnly = process.platform === 'win32'
+
 describe('with a fake Pandoc', () => {
   let dir: string
   let fake: string
@@ -86,7 +89,15 @@ if [ -n "$out" ]; then echo fertig > "$out"; else echo "# Importiert"; fi
     ).rejects.toThrow(/Pandoc not found/)
   })
 
-  it('export: correct arguments, Markdown through stdin, working folder = document folder', async () => {
+  it('Windows looks for pandoc.exe in PATH', () => {
+    const bin = mkdtempSync(join(dir, 'bin-'))
+    writeFileSync(join(bin, 'pandoc.exe'), '')
+    chmodSync(join(bin, 'pandoc.exe'), 0o755)
+    expect(findPandoc('', bin, 'win32')).toBe(join(bin, 'pandoc.exe'))
+    expect(findPandoc('', bin, 'linux')).toBeNull()
+  })
+
+  it.skipIf(posixOnly)('export: correct arguments, Markdown through stdin, working folder = document folder', async () => {
     const doc = join(dir, 'brief.md')
     writeFileSync(doc, 'alt')
     const out = join(dir, 'aus', 'brief.docx')
@@ -104,7 +115,7 @@ if [ -n "$out" ]; then echo fertig > "$out"; else echo "# Importiert"; fi
     expect(readFileSync(join(dir, 'ordner.log'), 'utf8').trim()).toBe(dir)
   })
 
-  it('YAML overrides change Pandoc options, but no programs', async () => {
+  it.skipIf(posixOnly)('YAML overrides change Pandoc options, but no programs', async () => {
     const source = '---\nexport:\n  epub: { chapterLevel: 3 }\n  pdfEngine: /bin/boese\n  extraArgs: --lua-filter=x.lua\n---\n# a\n'
     await runExport({
       entry: entry('epub'), source, docPath: null, outputPath: join(dir, 'b.epub'),
@@ -116,7 +127,7 @@ if [ -n "$out" ]; then echo fertig > "$out"; else echo "# Importiert"; fi
     expect(log).not.toContain('lua')
   })
 
-  it('import: Pandoc writes Markdown, the file lands next to the source', async () => {
+  it.skipIf(posixOnly)('import: Pandoc writes Markdown, the file lands next to the source', async () => {
     const src = join(dir, 'Bericht.docx')
     writeFileSync(src, 'x')
     const r = await importFile(src, fake)

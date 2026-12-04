@@ -5,6 +5,7 @@ import { spawn } from 'node:child_process'
 import { accessSync, constants, statSync } from 'node:fs'
 import { basename, delimiter, extname, join } from 'node:path'
 import type { ExportEntry } from './settings'
+import { shellCall } from '../images/upload'
 import { t } from '../../i18n'
 
 export const PANDOC_MIN = [2, 0] as const
@@ -29,12 +30,12 @@ const executable = (p: string) => {
   }
 }
 
-/** Configured path if executable, else `pandoc` from PATH; null if neither. */
-export function findPandoc(configured: string, path = process.env.PATH ?? ''): string | null {
+/** Configured path if executable, else `pandoc` (`pandoc.exe` on Windows) from PATH; null if neither. */
+export function findPandoc(configured: string, path = process.env.PATH ?? '', platform: NodeJS.Platform = process.platform): string | null {
   if (configured) return executable(configured) ? configured : null
   for (const dir of path.split(delimiter)) {
     if (!dir) continue
-    const p = join(dir, 'pandoc')
+    const p = join(dir, platform === 'win32' ? 'pandoc.exe' : 'pandoc')
     if (executable(p)) return p
   }
   return null
@@ -150,10 +151,10 @@ export interface RunResult {
   stderr: string
 }
 
-/** Runs a program, optionally with stdin text. */
-export function run(bin: string, args: string[], opts: { input?: string; cwd?: string; shell?: boolean; env?: NodeJS.ProcessEnv } = {}): Promise<RunResult> {
+/** Runs a program, optionally with stdin text. `verbatim`: arguments go to the program as given (Windows). */
+export function run(bin: string, args: string[], opts: { input?: string; cwd?: string; shell?: boolean; env?: NodeJS.ProcessEnv; verbatim?: boolean } = {}): Promise<RunResult> {
   return new Promise((done, fail) => {
-    const p = spawn(bin, args, { cwd: opts.cwd, shell: opts.shell, env: opts.env ?? process.env })
+    const p = spawn(bin, args, { cwd: opts.cwd, shell: opts.shell, env: opts.env ?? process.env, windowsVerbatimArguments: opts.verbatim, windowsHide: true })
     let stdout = ''
     let stderr = ''
     p.stdout.on('data', (d) => (stdout += d))
@@ -163,6 +164,12 @@ export function run(bin: string, args: string[], opts: { input?: string; cwd?: s
     p.stdin.on('error', () => {})
     p.stdin.end(opts.input ?? '')
   })
+}
+
+/** Runs a command line through the system's shell (/bin/sh, cmd.exe on Windows). */
+export function runCommand(command: string, opts: { input?: string; cwd?: string } = {}): Promise<RunResult> {
+  const sh = shellCall(command)
+  return run(sh.file, sh.args, { ...opts, verbatim: sh.verbatim })
 }
 
 /** Major/minor version from `pandoc --version`; throws if older than 2.0. */

@@ -11,7 +11,7 @@ import { importFile } from './import'
 import { splitFrontMatter } from './markdown'
 import { electronPage } from './page'
 import { prepareRenderers, type RenderRequest, type RenderResponse } from './prerender'
-import { IMPORT_FORMATS, PandocMissing, run } from './pandoc'
+import { IMPORT_FORMATS, PandocMissing, runCommand } from './pandoc'
 import {
   addEntry, loadExportSettings, moveEntry, removeEntry, renameEntry, saveExportSettings, TEMPLATES,
   type ExportEntry, type ExportSettings,
@@ -127,7 +127,7 @@ async function afterExport(entry: ExportEntry, source: string, docPath: string |
     case 'command': {
       const cmd = afterCommand(entry, source, docPath, outputPath)
       if (!cmd.trim()) break
-      const r = await run('/bin/sh', ['-c', cmd], { cwd: dirname(outputPath) })
+      const r = await runCommand(cmd, { cwd: dirname(outputPath) })
       if (r.code !== 0) report(win, 'error', t('export.afterCommandFailed'), (r.stdout + r.stderr).trim())
       break
     }

@@ -10,7 +10,7 @@ import { buildHtml, PAGE_BREAK_CSS } from './html'
 import type { SheetFiles } from './css'
 import { exportVars, expandVars } from './variables'
 import { finishPdf, printOptions, type PrintOptions } from './pdf'
-import { checkVersion, exportArgs, requirePandoc, run } from './pandoc'
+import { checkVersion, exportArgs, requirePandoc, run, runCommand } from './pandoc'
 import { applyYamlOverrides, type ExportEntry, type ExportSettings } from './settings'
 import { t } from '../../i18n'
 
@@ -154,7 +154,7 @@ export async function runExport(job: ExportJob): Promise<ExportResult> {
     case 'custom': {
       if (!entry.command?.trim()) throw new Error(t('errors.noCommand'))
       const cmd = expandVars(entry.command, vars)
-      const r = await run('/bin/sh', ['-c', cmd], { input: source, cwd: docPath ? dirname(docPath) : outDir })
+      const r = await runCommand(cmd, { input: source, cwd: docPath ? dirname(docPath) : outDir })
       const output = (r.stdout + (r.stderr ? (r.stdout ? '\n' : '') + r.stderr : '')).trim()
       if (r.code !== 0) throw new Error(t('errors.commandFailed', { code: r.code, output }))
       return { outputPath, warnings: [], output: entry.showOutput ? output : undefined }

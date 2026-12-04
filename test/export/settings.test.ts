@@ -52,8 +52,9 @@ describe('Export settings', () => {
 
   it('target path: document folder or export folder', () => {
     const pdf = DEFAULT_ENTRIES[0]
-    expect(defaultOutputPath('/a/b/Text.md', pdf, DEFAULT_SETTINGS)).toBe('/a/b/Text.pdf')
-    expect(defaultOutputPath('/a/b/Text.md', pdf, { ...DEFAULT_SETTINGS, folder: { mode: 'custom', path: '/aus' } })).toBe('/aus/Text.pdf')
+    // native paths: the folder of the document or the export folder, joined by the system's rules
+    expect(defaultOutputPath('/a/b/Text.md', pdf, DEFAULT_SETTINGS)).toBe(join('/a/b', 'Text.pdf'))
+    expect(defaultOutputPath('/a/b/Text.md', pdf, { ...DEFAULT_SETTINGS, folder: { mode: 'custom', path: '/aus' } })).toBe(join('/aus', 'Text.pdf'))
   })
 
   it('image paths relative to the target folder, typora-root-url', () => {
@@ -67,21 +68,25 @@ describe('Export settings', () => {
 })
 
 describe('Custom command', () => {
+  // the command runs in the system's shell: /bin/sh, cmd.exe on Windows
+  const win = process.platform === 'win32'
   it('variables, stdin, output', async () => {
     const dir = scratch()
     const doc = join(dir, 'notiz.md')
     writeFileSync(doc, '')
     const out = join(dir, 'notiz.txt')
-    const entry = { ...TEMPLATES.find((t) => t.id === 'custom')!, showOutput: true, command: 'cat > "${outputPath}"; echo "${title}|${currentFolder}|${farbe}|${today}"' }
+    const entry = { ...TEMPLATES.find((t) => t.id === 'custom')!, showOutput: true, command: win
+      ? 'findstr "^" > "${outputPath}" & echo ${title},${currentFolder},${farbe},${today}'
+      : 'cat > "${outputPath}"; echo "${title},${currentFolder},${farbe},${today}"' }
     const r = await runExport({
       entry, source: '---\ntitle: Notiz\nfarbe: rosa\n---\nText\n', docPath: doc, outputPath: out,
       settings: DEFAULT_SETTINGS, sheets: () => null, now: new Date(2026, 11, 3),
     })
     expect(readFileSync(out, 'utf8')).toContain('Text')
-    expect(r.output).toBe(`Notiz|${dir}|rosa|2026-12-03`)
+    expect(r.output).toBe(`Notiz,${dir},rosa,2026-12-03`)
   })
   it('an error of the command is reported', async () => {
-    const entry = { ...TEMPLATES.find((t) => t.id === 'custom')!, command: 'echo kaputt >&2; exit 3' }
+    const entry = { ...TEMPLATES.find((t) => t.id === 'custom')!, command: win ? 'echo kaputt>&2 & exit 3' : 'echo kaputt >&2; exit 3' }
     await expect(runExport({ entry, source: '', docPath: null, outputPath: join(scratch(), 'x'), settings: DEFAULT_SETTINGS, sheets: () => null })).rejects.toThrow(
       /error 3:\nkaputt/,
     )
