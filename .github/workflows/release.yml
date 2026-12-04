@@ -3,6 +3,8 @@ name: Release
 on:
   push:
     tags: ['v*']
+  # by hand for an existing tag: gh workflow run release.yml --ref v1.2.3
+  workflow_dispatch:
 
 permissions:
   contents: read
