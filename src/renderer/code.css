@@ -1,0 +1,203 @@
+/* Code fences and math blocks (base rules; themes refine them). */
+
+#write pre.md-fences {
+  position: relative;
+  white-space: normal;
+}
+#write pre.md-fences.ty-contain-cm {
+  overflow: visible;
+}
+#write pre.md-fences.mock-cm {
+  white-space: pre-wrap;
+}
+#write pre.md-fences .CodeMirror {
+  height: auto;
+  background: inherit;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+#write pre.md-fences .CodeMirror-lines {
+  padding: 0;
+}
+#write pre.md-fences .CodeMirror pre.CodeMirror-line,
+#write pre.md-fences .CodeMirror pre.CodeMirror-line-like {
+  padding: 0;
+}
+#write .CodeMirror-cursor {
+  border-left-color: var(--text-color);
+}
+#write .CodeMirror-selected,
+#write .CodeMirror-focused .CodeMirror-selected {
+  background: var(--select-text-bg-color);
+}
+#write .CodeMirror-gutters {
+  background: transparent;
+  border-right: none;
+}
+
+/* language field: bottom right, only while the block has the cursor */
+#write pre.md-fences > .code-tooltip {
+  position: absolute;
+  right: 4px;
+  bottom: -1.9em;
+  z-index: 20;
+  padding: 1px 6px;
+  font-family: var(--monospace);
+  font-size: 12px;
+  line-height: 1.5;
+  background: var(--bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--rawblock-edit-panel-bd, #ddd);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+#write pre.md-fences:has(> .md-diagram-panel) > .code-tooltip {
+  position: static;
+  float: right;
+  margin: 2px 0;
+}
+.ty-cm-lang-input {
+  display: inline-block;
+  min-width: 4em;
+  outline: none;
+}
+.ty-cm-lang-input:empty::before {
+  content: attr(placeholder);
+  opacity: 0.45;
+}
+.bw-lang-menu {
+  position: absolute;
+  right: -1px;
+  top: 100%;
+  margin: 2px 0 0;
+  padding: 2px 0;
+  list-style: none;
+  min-width: 100%;
+  background: var(--bg-color);
+  border: 1px solid var(--rawblock-edit-panel-bd, #ddd);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.bw-lang-menu > li {
+  padding: 1px 8px;
+  cursor: default;
+}
+.bw-lang-menu > li.active,
+.bw-lang-menu > li:hover {
+  background: var(--item-hover-bg-color, rgba(0, 0, 0, 0.06));
+}
+
+/* math fence: the formula, the code only while editing */
+#write pre.md-fences-math:not(.md-focus) .CodeMirror,
+#write pre.md-fences-math:not(.md-focus) .code-tooltip {
+  display: none;
+}
+#write pre.md-fences-math:not(.md-focus) {
+  background: transparent;
+  border-color: transparent;
+}
+
+/* math block */
+#write .md-math-block {
+  position: relative;
+  margin: 1em 0;
+  white-space: normal;
+  cursor: default;
+}
+#write .md-math-container {
+  text-align: center;
+  overflow-x: auto;
+  outline: none;
+}
+#write .md-math-container mjx-container[display="true"],
+#write .md-mathjax-preview mjx-container[display="true"] {
+  margin: 0.4em 0;
+}
+#write .md-rawblock-tooltip {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: -1.6em;
+  gap: 6px;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--text-color) 55%, transparent);
+}
+#write .md-math-block:hover > .md-rawblock-tooltip,
+#write .md-math-block.md-rawblock-on-edit > .md-rawblock-tooltip {
+  display: flex;
+}
+#write .md-rawblock-tooltip-btn {
+  cursor: pointer;
+}
+#write .md-rawblock-panel {
+  border: 1px solid var(--rawblock-edit-panel-bd, #ddd);
+  border-radius: 4px;
+  padding: 6px 10px;
+}
+#write .md-rawblock-before,
+#write .md-rawblock-after {
+  display: none;
+}
+#write .md-mathblock-input .CodeMirror {
+  height: auto;
+  background: transparent;
+  font-family: var(--monospace);
+  font-size: 0.9em;
+}
+#write .md-mathblock-panel > .code-tooltip {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--rawblock-edit-panel-bd, #ddd);
+  text-align: center;
+  overflow-x: auto;
+}
+#write .md-math-empty {
+  opacity: 0.45;
+  font-style: italic;
+}
+#write .md-rawblock-error:empty {
+  display: none;
+}
+#write .md-math-error,
+#write .md-rawblock-error {
+  color: #c0392b;
+  font-family: var(--monospace);
+  font-size: 0.85em;
+  white-space: pre-wrap;
+}
+
+/* inline formula */
+#write .md-inline-math-render {
+  display: inline-block;
+}
+#write .md-inline-math-render.md-math-wait {
+  font-family: var(--monospace);
+  opacity: 0.6;
+}
+mjx-container[jax="SVG"] > svg {
+  overflow: visible;
+}
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  text-align: center;
+}
+
+/* Token colours of the fence editor (`cm-s-inner`); themes that style them win. */
+.cm-s-inner .cm-keyword { color: #8e44ad; }
+.cm-s-inner .cm-atom, .cm-s-inner .cm-number { color: #b0306f; }
+.cm-s-inner .cm-def { color: #1f5fa8; }
+.cm-s-inner .cm-variable-2, .cm-s-inner .cm-variable-3, .cm-s-inner .cm-type { color: #2a7a8c; }
+.cm-s-inner .cm-property { color: #1f5fa8; }
+.cm-s-inner .cm-operator { color: #555; }
+.cm-s-inner .cm-comment { color: #8a8a8a; font-style: italic; }
+.cm-s-inner .cm-string, .cm-s-inner .cm-string-2 { color: #2e7d32; }
+.cm-s-inner .cm-meta, .cm-s-inner .cm-qualifier { color: #6d6d6d; }
+.cm-s-inner .cm-builtin { color: #a0306b; }
+.cm-s-inner .cm-bracket { color: #777; }
+.cm-s-inner .cm-tag { color: #a0306b; }
+.cm-s-inner .cm-attribute { color: #1f5fa8; }
+.cm-s-inner .cm-header { color: #8e44ad; font-weight: bold; }
+.cm-s-inner .cm-link { color: #1f5fa8; text-decoration: underline; }
+.cm-s-inner .cm-error { color: #c0392b; }

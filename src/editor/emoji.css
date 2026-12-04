@@ -1,0 +1,57 @@
+/* Emoji short codes: the code stays as text and is hidden away from the cursor
+   (.md-meta.md-hidden); the character comes from data-emoji. */
+#write .md-emoji:not(.md-expand) > .md-emoji-span::before {
+  content: attr(data-emoji);
+  font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+}
+
+/* Suggestion list: plain, colours from the theme variables with neutral fallbacks. */
+#ty-auto-suggest {
+  position: fixed;
+  z-index: 30;
+  min-width: 200px;
+  max-width: 320px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 4px;
+  background: var(--bg-color, #fff);
+  color: var(--text-color, #333);
+  border: 1px solid color-mix(in srgb, var(--primary-color, #a98bc9) 45%, transparent);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(60, 30, 90, 0.16);
+  font: 13px/1.4 system-ui, sans-serif;
+  box-sizing: border-box;
+  user-select: none;
+}
+#ty-auto-suggest[hidden] { display: none; }
+#ty-auto-suggest ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#ty-auto-suggest li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#ty-auto-suggest li:hover {
+  background: color-mix(in srgb, var(--primary-color, #a98bc9) 12%, transparent);
+}
+#ty-auto-suggest li.active {
+  background: color-mix(in srgb, var(--primary-color, #a98bc9) 26%, transparent);
+}
+#ty-auto-suggest .md-emoji-char {
+  width: 1.4em;
+  text-align: center;
+  font-size: 1.15em;
+  font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+}
+#ty-auto-suggest .md-emoji-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.85;
+}

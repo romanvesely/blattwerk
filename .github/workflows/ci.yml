@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      # the corpus tests compare bytes: keep LF line endings on Windows
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Linux packages for the GUI tests
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends sway poppler-utils
+          # Ubuntu 24.04 blocks the unprivileged user namespaces Chromium's sandbox uses
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          mkdir -p -m 700 "$RUNNER_TEMP/xdg"
+          echo "XDG_RUNTIME_DIR=$RUNNER_TEMP/xdg" >> "$GITHUB_ENV"
+          # no GPU: software rendering for sway and Electron
+          echo "WLR_RENDERER=pixman" >> "$GITHUB_ENV"
+          echo "LIBGL_ALWAYS_SOFTWARE=1" >> "$GITHUB_ENV"
+
+      # needs no dependency install scripts (npm 12 blocks them unless allowScripts in package.json
+      # allows them): Electron downloads itself on first use, ripgrep comes as a package per system
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run check:clean
+      - run: npm test
+
+      - name: End-to-end tests (headless sway)
+        if: runner.os == 'Linux'
+        run: npm run e2e
+
+      - name: Package for this system
+        run: npm run package
+      - name: Smoke test of the package
+        run: npm run package:check
+
+      - name: Keep the test report
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-${{ matrix.os }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7

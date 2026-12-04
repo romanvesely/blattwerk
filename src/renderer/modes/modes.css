@@ -1,0 +1,266 @@
+/* Modes, status bar, toolbar, notice bar. Low specificity: themes style these parts themselves. */
+
+:root {
+  --bw-footer-height: 28px;
+}
+
+/* --- source code mode --- */
+#typora-source {
+  display: none;
+  position: fixed;
+  top: var(--title-bar-height, 0px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+.show-footer #typora-source,
+.ty-show-word-count #typora-source {
+  bottom: var(--bw-footer-height);
+}
+body.bw-sidebar-open #typora-source {
+  left: var(--bw-sidebar-width);
+}
+body.typora-sourceview-on #typora-source {
+  display: block;
+}
+body.typora-sourceview-on #write {
+  display: none;
+}
+#typora-source .CodeMirror {
+  height: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  background: transparent;
+  color: inherit;
+  font-family: var(--monospace);
+  font-size: 0.95em;
+  line-height: 1.6;
+}
+#typora-source .CodeMirror-lines {
+  padding: 40px 0 40vh;
+}
+#typora-source .CodeMirror-gutters {
+  background: transparent;
+  border: none;
+}
+#typora-source .CodeMirror-linenumber {
+  opacity: 0.45;
+  font-size: 0.8em;
+}
+#typora-source .CodeMirror-activeline-background {
+  background: var(--item-hover-bg-color);
+}
+#typora-source .CodeMirror-cursor {
+  border-left-color: var(--text-color);
+}
+/* focus mode in the source: every line but the cursor's is dimmed */
+.on-focus-mode #typora-source .CodeMirror-code > div:not(.CodeMirror-activeline) .CodeMirror-line {
+  opacity: 0.35;
+}
+
+/* --- status bar --- */
+footer.ty-footer {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--bw-footer-height);
+  align-items: center;
+  gap: 2px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  font-size: 12px;
+  color: var(--control-text-color);
+  background: var(--bg-color);
+  z-index: 20;
+  user-select: none;
+}
+.show-footer footer.ty-footer {
+  display: flex;
+}
+.show-footer > content {
+  padding-bottom: var(--bw-footer-height);
+}
+body.bw-sidebar-open footer.ty-footer {
+  left: var(--bw-sidebar-width);
+}
+.ty-footer .footer-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ty-footer .footer-item svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+.ty-footer .footer-item:hover,
+.ty-footer .footer-item.active {
+  background: var(--item-hover-bg-color);
+  color: var(--control-text-hover-color);
+}
+.ty-footer .footer-item-right {
+  margin-left: auto;
+}
+.ty-footer .typora-sourceview-on {
+  color: var(--primary-color);
+}
+.ty-footer .ty-word-count-expand {
+  font-size: 9px;
+  opacity: 0.6;
+}
+/* word count kept on screen without the status bar */
+body.ty-show-word-count:not(.show-footer) footer.ty-footer {
+  display: flex;
+  left: auto;
+  background: transparent;
+}
+body.ty-show-word-count:not(.show-footer) footer.ty-footer > .footer-item-left {
+  display: none;
+}
+
+#footer-word-count-info {
+  display: none;
+  position: absolute;
+  right: 8px;
+  bottom: calc(var(--bw-footer-height) + 4px);
+  margin: 0;
+  padding: 8px 12px;
+  list-style: none;
+  background: var(--bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--rawblock-edit-panel-bd);
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(60, 40, 90, 0.16);
+}
+#footer-word-count-info.open {
+  display: block;
+}
+#footer-word-count-info table {
+  border-collapse: collapse;
+}
+#footer-word-count-info th,
+#footer-word-count-info td {
+  padding: 3px 10px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#footer-word-count-info td:first-child {
+  text-align: left;
+  opacity: 0.7;
+}
+#footer-word-count-info th {
+  font-weight: 600;
+  font-size: 11px;
+  opacity: 0.7;
+}
+#footer-word-count-info.footer-word-count-no-selection .footer-word-count-selection {
+  display: none;
+}
+
+/* --- notice bar --- */
+.md-notification-container {
+  position: fixed;
+  top: var(--title-bar-height, 0px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+}
+#md-notification {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 20px;
+  background: var(--bg-color);
+  color: var(--text-color);
+  border-bottom: 1px solid var(--rawblock-edit-panel-bd);
+  box-shadow: 0 4px 16px rgba(60, 40, 90, 0.1);
+  font-size: 13px;
+}
+#md-notification .bw-notice-text {
+  flex: 1 1 20em;
+}
+#md-notification .bw-notice-hide {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.75;
+}
+#md-notification .btn {
+  font: inherit;
+  padding: 3px 12px;
+  border-radius: 5px;
+  border: 1px solid var(--rawblock-edit-panel-bd);
+  background: var(--item-hover-bg-color);
+  color: inherit;
+}
+
+/* --- zoom hint --- */
+#zoom-hint {
+  position: fixed;
+  top: calc(var(--title-bar-height, 0px) + 10px);
+  right: 14px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  background: var(--bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--rawblock-edit-panel-bd);
+  z-index: 40;
+}
+
+/* --- toolbar --- */
+.ty-editor-toolbar {
+  position: fixed;
+  top: calc(var(--title-bar-height, 0px) + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  background: var(--bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--rawblock-edit-panel-bd);
+  box-shadow: 0 4px 18px rgba(60, 40, 90, 0.12);
+  z-index: 25;
+  max-width: calc(100vw - 32px);
+  overflow-x: auto;
+}
+body.bw-toolbar-on > content {
+  padding-top: 48px;
+}
+.ty-editor-toolbar .ty-toolbar-btn {
+  min-width: 28px;
+  height: 26px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ty-editor-toolbar .ty-toolbar-btn:hover {
+  background: var(--item-hover-bg-color);
+}
+.ty-editor-toolbar .ty-toolbar-sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background: var(--rawblock-edit-panel-bd);
+}
+.ty-editor-toolbar[hidden] {
+  display: none;
+}

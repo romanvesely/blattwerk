@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="Inter, 'Noto Sans', sans-serif">
+  <rect width="640" height="300" rx="14" fill="#f6f1fa"/>
+  <rect x="24" y="24" width="592" height="252" rx="10" fill="none" stroke="#b99ae0" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="40" y="52" font-size="15" fill="#8d8199">Greenhouse, 6 × 3 m</text>
+  <rect x="48" y="72" width="250" height="84" rx="8" fill="#fbe3f0" stroke="#e9a8cf" stroke-width="2"/>
+  <text x="173" y="110" font-size="18" text-anchor="middle" fill="#5e4486" font-weight="600">North bed</text>
+  <text x="173" y="134" font-size="14" text-anchor="middle" fill="#5b5067">Tomatoes, basil</text>
+  <rect x="48" y="176" width="250" height="84" rx="8" fill="#f1ebf9" stroke="#b99ae0" stroke-width="2"/>
+  <text x="173" y="214" font-size="18" text-anchor="middle" fill="#5e4486" font-weight="600">South bed</text>
+  <text x="173" y="238" font-size="14" text-anchor="middle" fill="#5b5067">Peppers</text>
+  <rect x="340" y="72" width="252" height="188" rx="8" fill="#fdfbfe" stroke="#d9c6f2" stroke-width="2"/>
+  <text x="466" y="160" font-size="18" text-anchor="middle" fill="#5e4486" font-weight="600">Potting bench</text>
+  <text x="466" y="184" font-size="14" text-anchor="middle" fill="#5b5067">Raspberry Pi underneath</text>
+  <circle cx="276" cy="94" r="7" fill="#9a5a9c"/>
+  <circle cx="276" cy="198" r="7" fill="#9a5a9c"/>
+  <text x="560" y="250" font-size="13" text-anchor="end" fill="#8d8199">● sensor</text>
+</svg>

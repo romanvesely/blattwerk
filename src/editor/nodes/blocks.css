@@ -1,0 +1,349 @@
+/* Base look of the special blocks (front matter, footnotes, TOC, alerts, HTML blocks,
+   table tools). Loaded before the theme like base.css: themes win on equal weight. */
+
+/* YAML front matter */
+#write pre.md-meta-block {
+  font-family: var(--monospace);
+  font-size: 0.9em;
+  color: color-mix(in srgb, var(--text-color) 70%, transparent);
+  background: color-mix(in srgb, var(--text-color) 5%, transparent);
+  border-radius: 3px;
+  padding: 0.8em 1em;
+  margin-top: 0;
+  min-height: 1.5em;
+}
+
+/* Footnote references and definitions */
+#write sup.md-footnote {
+  cursor: default;
+  font-size: 0.75em;
+  padding: 0 0.25em;
+}
+
+#write sup.md-footnote-missing {
+  color: #c0392b;
+}
+
+#write .md-def-footnote,
+#write .md-def-link {
+  margin: 0.6em 0;
+}
+
+#write .md-def-footnote {
+  font-size: 0.92em;
+}
+
+#write .md-def-name > .md-meta,
+#write .md-def-split {
+  font-style: italic;
+  font-weight: bold;
+}
+
+#write .md-def-url {
+  overflow-wrap: anywhere;
+}
+
+#write .md-reverse-footnote-area {
+  margin-left: 0.4em;
+  opacity: 0;
+  user-select: none;
+}
+
+#write .md-def-footnote:hover .md-reverse-footnote-area,
+#write .md-def-footnote.md-focus .md-reverse-footnote-area {
+  opacity: 0.7;
+}
+
+#write .md-reverse-footnote-area a {
+  cursor: pointer;
+  text-decoration: none;
+  margin-left: 0.15em;
+}
+
+/* Table of contents */
+#write .md-toc {
+  position: relative;
+  margin: 1em 0;
+  outline: none;
+  white-space: normal;
+}
+
+#write .md-toc-content {
+  margin: 0;
+}
+
+#write .md-toc-content:empty::before {
+  content: attr(data-placeholder);
+  opacity: 0.5;
+}
+
+#write .md-toc-item {
+  display: block;
+  line-height: 1.7;
+}
+
+#write .md-toc-h2 { margin-left: 1.5em; }
+#write .md-toc-h3 { margin-left: 3em; }
+#write .md-toc-h4 { margin-left: 4.5em; }
+#write .md-toc-h5 { margin-left: 6em; }
+#write .md-toc-h6 { margin-left: 7.5em; }
+
+#write .md-toc-inner {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+#write .md-toc-inner:hover {
+  text-decoration: underline;
+}
+
+#write .md-toc-tooltip {
+  position: absolute;
+  top: -1.6em;
+  right: 0;
+  font-size: 0.85em;
+}
+
+#write .md-tooltip-hide {
+  display: none;
+}
+
+#write .md-delete-toc {
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+/* Alerts */
+#write .md-alert {
+  --alert-color: #4a7bd0;
+  margin: 1em 0;
+  padding: 0.1em 1em;
+  border-left: 0.25em solid var(--alert-color);
+}
+
+#write .md-alert-note { --alert-color: #4a7bd0; }
+#write .md-alert-tip { --alert-color: #3d8f5a; }
+#write .md-alert-important { --alert-color: #8a6fc9; }
+#write .md-alert-warning { --alert-color: #b07c1a; }
+#write .md-alert-caution { --alert-color: #c4475a; }
+
+#write .md-alert > p:first-child {
+  margin-top: 0.5em;
+}
+
+#write .md-alert-text {
+  color: var(--alert-color);
+  font-weight: 600;
+}
+
+#write .md-alert-text-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  user-select: none;
+}
+
+#write .md-alert-text-container::after {
+  content: attr(data-text);
+  text-transform: capitalize;
+}
+
+#write .md-alert-text-container svg {
+  flex: none;
+}
+
+#write .md-alert-text > .md-meta:not(.md-hidden) {
+  margin-left: 0.5em;
+  font-weight: normal;
+}
+
+/* HTML blocks: rendered, or the source while the cursor is inside */
+#write .md-htmlblock {
+  position: relative;
+  margin: 0.8em 0;
+}
+
+#write .md-htmlblock-container {
+  white-space: normal;
+  min-height: 1em;
+}
+
+#write .md-htmlblock:not(.md-rawblock-on-edit) > .md-htmlblock-panel,
+#write .md-rawblock-on-edit > .md-htmlblock-container,
+#write .md-htmlblock:not(.md-rawblock-on-edit) > .md-rawblock-tooltip {
+  display: none;
+}
+
+#write .md-htmlblock-src {
+  margin: 0;
+  padding: 0.6em 0.8em;
+  font-family: var(--monospace);
+  font-size: 0.9em;
+  white-space: pre-wrap;
+  background: color-mix(in srgb, var(--text-color) 5%, transparent);
+  border-radius: 3px;
+}
+
+#write .md-rawblock-tooltip {
+  position: absolute;
+  top: -1.5em;
+  right: 0;
+  font-size: 0.8em;
+  opacity: 0.7;
+  user-select: none;
+}
+
+#write .md-rawblock-tooltip-btn {
+  margin-left: 0.6em;
+  cursor: pointer;
+}
+
+#write .md-htmlblock-raw {
+  opacity: 0.5;
+}
+
+#write .md-htmlblock-comment .md-comment,
+#write .md-htmlblock-raw {
+  display: block;
+  white-space: pre-wrap;
+  font-family: var(--monospace);
+  font-size: 0.9em;
+}
+
+/* Table toolbar and popups */
+#write figure.md-table-fig {
+  position: relative;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+#write .ty-table-edit {
+  display: flex;
+  gap: 0.2em;
+  align-items: center;
+  margin-bottom: 0.3em;
+  font-size: 0.8em;
+  line-height: 1.6;
+  user-select: none;
+  white-space: nowrap;
+}
+
+#write .md-table-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.7em;
+  min-width: 1.6em;
+  text-align: center;
+  border-radius: 3px;
+  cursor: pointer;
+  opacity: 0.65;
+}
+
+#write .md-table-btn:hover,
+#write .md-table-btn.active {
+  opacity: 1;
+  background: var(--item-hover-bg-color);
+}
+
+#write .ty-table-edit .md-table-more {
+  margin-left: auto;
+}
+
+#write .md-align-gp {
+  display: inline-flex;
+  margin: 0 0.3em;
+}
+
+.bw-popup {
+  z-index: 50;
+  background: var(--bg-color);
+  color: var(--text-color);
+  border: var(--window-border);
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  font-size: 13px;
+  padding: 0.5em;
+}
+
+.md-table-resize-grid {
+  display: grid;
+  gap: 2px;
+}
+
+.md-table-resize-grid span {
+  width: 14px;
+  height: 14px;
+  border: 1px solid color-mix(in srgb, var(--text-color) 25%, transparent);
+  cursor: pointer;
+}
+
+.md-table-resize-grid span.active {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.md-table-resize-label {
+  margin: 0.3em 0;
+  text-align: center;
+}
+
+.md-table-resize-numbers input,
+.bw-dialog input {
+  width: 4em;
+  margin: 0 0.4em;
+}
+
+.md-table-context-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0.3em 0;
+  min-width: 13em;
+}
+
+.md-table-context-menu li a {
+  display: block;
+  padding: 0.25em 1em;
+  cursor: pointer;
+}
+
+.md-table-context-menu li:hover a {
+  background: var(--item-hover-bg-color);
+}
+
+.md-table-context-menu li.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.md-table-context-menu li.divider {
+  height: 1px;
+  margin: 0.3em 0;
+  background: color-mix(in srgb, var(--text-color) 15%, transparent);
+}
+
+.bw-dialog {
+  padding: 1em 1.2em;
+  min-width: 18em;
+}
+
+.bw-dialog h4 {
+  margin: 0 0 0.8em;
+}
+
+.bw-dialog label {
+  display: inline-block;
+  margin-right: 1em;
+}
+
+.bw-dialog .modal-footer {
+  margin-top: 1em;
+  text-align: right;
+}
+
+.bw-dialog .btn {
+  margin-left: 0.5em;
+}

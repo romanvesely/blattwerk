@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title data-i18n="title"></title>
+<style>
+  :root { --bg: #fdfbfe; --fg: #3a3344; --line: #e7dcef; --soft: #f3ecf9; --accent: #9b7fd0; font: 14px "Inter", "Adwaita Sans", sans-serif; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #26212d; --fg: #e9e2f1; --line: #3d3448; --soft: #312a3a; --accent: #b99ae0; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); height: 100vh; }
+  aside { border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+  #entries { list-style: none; margin: 0; padding: 6px; overflow: auto; flex: 1; }
+  #entries li { padding: 5px 8px; border-radius: 6px; cursor: default; }
+  #entries li.active { background: var(--soft); outline: 1px solid var(--accent); }
+  input[type=checkbox], input[type=radio] { accent-color: var(--accent); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; border-top: 1px solid var(--line); }
+  main { overflow: auto; padding: 14px 20px; }
+  fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 14px; min-width: 0; }
+  label { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 6px 0; }
+  label > span:first-child { flex: 0 0 13em; }
+  label > :last-child { flex: 1 1 12em; min-width: 0; }
+  label.check > input { flex: 0 0 auto; width: auto; }
+  input[type=text], input[type=number], select, textarea { font: inherit; width: 100%; box-sizing: border-box; min-width: 0; padding: 3px 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: inherit; }
+  textarea { min-height: 3.5em; font-family: monospace; }
+  button { font: inherit; padding: 3px 9px; border: 1px solid var(--line); border-radius: 5px; background: var(--soft); color: inherit; }
+  .row { display: flex; gap: 6px; } .row > input { flex: 1; min-width: 0; }
+  .hint { opacity: .7; font-size: 12px; }
+</style>
+</head>
+<body>
+<aside>
+  <ul id="entries" role="listbox"></ul>
+  <div class="buttons">
+    <select id="template"></select><button id="add" data-i18n="add"></button>
+    <button id="up" data-i18n="moveUp"></button><button id="down" data-i18n="moveDown"></button><button id="remove" data-i18n="remove"></button>
+  </div>
+</aside>
+<main>
+  <fieldset><legend data-i18n="general"></legend>
+    <label><span data-i18n="pandocPath"></span> <span class="row"><input type="text" id="pandoc" data-i18n-placeholder="pandocAuto"><button data-choose="pandoc" data-kind="file" data-i18n="choose"></button></span></label>
+    <label><span data-i18n="folder"></span> <select id="folder-mode"><option value="beside" data-i18n="folder.beside"></option><option value="custom" data-i18n="folder.custom"></option></select></label>
+    <label><span data-i18n="customFolder"></span> <span class="row"><input type="text" id="folder"><button data-choose="folder" data-kind="folder" data-i18n="choose"></button></span></label>
+    <label class="check"><span data-i18n="yaml"></span> <input type="checkbox" id="yaml"></label>
+  </fieldset>
+  <fieldset id="detail"><legend data-i18n="entry"></legend></fieldset>
+  <p class="hint" data-i18n="variables"></p>
+</main>
+<script>
+const api = window.blattwerk.exportSettings
+let state = null, templates = [], themes = [], sel = null
+// texts in the UI language, filled in by the main process (export.dialog.* in src/i18n)
+const T = /*TEXTS*/{}
+const tx = (k) => T[k] ?? k
+for (const e of document.querySelectorAll('[data-i18n]')) e.textContent = tx(e.dataset.i18n)
+for (const e of document.querySelectorAll('[data-i18n-placeholder]')) e.placeholder = tx(e.dataset.i18nPlaceholder)
+
+// fields per type: [key, text key of the label, kind, extra]; select options with a text
+// "<label key>.<value>" show that text, others their value
+const COMMON_THEME = ['theme', 'theme', 'theme']
+const FIELDS = {
+  pdf: [COMMON_THEME, ['paper', 'paper', 'select', ['A4', 'A3', 'A5', 'Letter', 'Legal', 'Tabloid', 'custom']], ['paperSize.width', 'paperWidth', 'number'], ['paperSize.height', 'paperHeight', 'number'],
+    ['landscape', 'landscape', 'check'], ['margins.top', 'marginTop', 'number'], ['margins.right', 'marginRight', 'number'], ['margins.bottom', 'marginBottom', 'number'], ['margins.left', 'marginLeft', 'number'],
+    ['header.left', 'headerLeft', 'text'], ['header.center', 'headerCenter', 'text'], ['header.right', 'headerRight', 'text'],
+    ['footer.left', 'footerLeft', 'text'], ['footer.center', 'footerCenter', 'text'], ['footer.right', 'footerRight', 'text'],
+    ['pageBreakH1', 'pageBreakH1', 'check'], ['bookmarks', 'bookmarks', 'check'], ['headExtra', 'headExtra', 'area'], ['bodyExtra', 'bodyExtra', 'area']],
+  html: [COMMON_THEME, ['outline', 'outline', 'check'], ['meta', 'meta', 'check'], ['headExtra', 'headExtra', 'area'], ['bodyExtra', 'bodyExtra', 'area']],
+  'html-plain': [['meta', 'meta', 'check'], ['headExtra', 'headExtra', 'area'], ['bodyExtra', 'bodyExtra', 'area']],
+  image: [COMMON_THEME, ['width', 'width', 'number'], ['quality', 'quality', 'select', ['medium', 'high', 'best']]],
+  pandoc: [['format', 'format', 'text'], ['referenceDoc', 'referenceDoc', 'file'], ['css', 'css', 'file'], ['chapterLevel', 'chapterLevel', 'number'],
+    ['cover', 'cover', 'file'], ['pdfEngine', 'pdfEngine', 'select', ['', 'pdflatex', 'xelatex', 'lualatex', 'tectonic', 'wkhtmltopdf', 'weasyprint', 'typst']], ['template', 'template', 'file'], ['extraArgs', 'extraArgs', 'text']],
+  custom: [['command', 'command', 'area'], ['showOutput', 'showOutput', 'check']],
+}
+const TAIL = [['extension', 'extension', 'text'], ['saveDialog', 'saveDialog', 'check'],
+  ['after', 'after', 'select', ['none', 'folder', 'file', 'command']], ['afterCommand', 'afterCommand', 'text']]
+
+const get = (o, path) => path.split('.').reduce((x, k) => (x == null ? undefined : x[k]), o)
+function set(o, path, v) {
+  const ks = path.split('.'); let x = o
+  for (const k of ks.slice(0, -1)) x = x[k] = { ...(x[k] || {}) }
+  x[ks[ks.length - 1]] = v
+}
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e }
+
+function renderList() {
+  const ul = document.getElementById('entries')
+  ul.replaceChildren(...state.entries.map((e) => {
+    const li = el('li', { textContent: e.name, className: e.id === sel ? 'active' : '' })
+    li.onclick = () => { sel = e.id; render() }
+    return li
+  }))
+}
+
+async function update(entry) { state = await api.manage({ op: 'update', entry }); renderList() }
+
+function field(entry, [key, label, kind, extra]) {
+  const cur = get(entry, key)
+  const change = (v) => { const e = structuredClone(state.entries.find((x) => x.id === entry.id)); set(e, key, v); update(e) }
+  let input
+  if (kind === 'check') { input = el('input', { type: 'checkbox', checked: cur === undefined ? key === 'saveDialog' || key === 'bookmarks' : !!cur }); input.onchange = () => change(input.checked) }
+  else if (kind === 'select' || kind === 'theme') {
+    const opts = kind === 'theme' ? [['', tx('currentTheme')], ...themes.map((t) => [t, t])] : extra.map((o) => [o, o ? T[label + '.' + o] ?? o : tx('default')])
+    input = el('select', {}, ...opts.map(([v, t]) => el('option', { value: v, textContent: t, selected: (cur ?? '') === v })))
+    input.onchange = () => change(input.value)
+  } else if (kind === 'area') { input = el('textarea', { value: cur ?? '' }); input.onchange = () => change(input.value) }
+  else if (kind === 'number') { input = el('input', { type: 'number', value: cur ?? '' }); input.onchange = () => change(input.value === '' ? undefined : Number(input.value)) }
+  else {
+    const text = el('input', { type: 'text', value: cur ?? '' }); text.onchange = () => change(text.value)
+    if (kind === 'file') {
+      const b = el('button', { textContent: tx('choose') })
+      b.onclick = async () => { const p = await api.choose('file', text.value); if (p) { text.value = p; change(p) } }
+      input = el('span', { className: 'row' }, text, b)
+    } else input = text
+  }
+  return el('label', { className: kind === 'check' ? 'check' : '' }, el('span', { textContent: tx(label) }), input)
+}
+
+function renderDetail() {
+  const box = document.getElementById('detail')
+  const entry = state.entries.find((e) => e.id === sel)
+  if (!entry) return box.replaceChildren(el('legend', { textContent: tx('entry') }))
+  const name = el('input', { type: 'text', value: entry.name })
+  name.onchange = async () => { state = await api.manage({ op: 'rename', id: entry.id, name: name.value }); renderList() }
+  box.replaceChildren(el('legend', { textContent: entry.name }), el('label', {}, el('span', { textContent: tx('name') }), name), ...[...(FIELDS[entry.type] || []), ...TAIL].map((f) => field(entry, f)))
+}
+
+function renderGlobal() {
+  document.getElementById('pandoc').value = state.pandocPath
+  document.getElementById('folder-mode').value = state.folder.mode
+  document.getElementById('folder').value = state.folder.path
+  document.getElementById('yaml').checked = state.yamlOverrides
+}
+
+function render() { renderList(); renderDetail(); renderGlobal() }
+
+const global = async (part) => { state = await api.manage({ op: 'global', ...part }); renderGlobal() }
+document.getElementById('pandoc').onchange = (e) => global({ pandocPath: e.target.value.trim() })
+document.getElementById('folder-mode').onchange = (e) => global({ folder: { ...state.folder, mode: e.target.value } })
+document.getElementById('folder').onchange = (e) => global({ folder: { ...state.folder, path: e.target.value.trim() } })
+document.getElementById('yaml').onchange = (e) => global({ yamlOverrides: e.target.checked })
+for (const b of document.querySelectorAll('[data-choose]')) {
+  b.onclick = async () => {
+    const input = document.getElementById(b.dataset.choose)
+    const p = await api.choose(b.dataset.kind, input.value)
+    if (p) { input.value = p; input.onchange({ target: input }) }
+  }
+}
+document.getElementById('add').onclick = async () => {
+  const before = new Set(state.entries.map((e) => e.id))
+  state = await api.manage({ op: 'add', template: document.getElementById('template').value })
+  sel = state.entries.find((e) => !before.has(e.id))?.id ?? sel
+  render()
+}
+document.getElementById('up').onclick = async () => { if (sel) { state = await api.manage({ op: 'move', id: sel, by: -1 }); renderList() } }
+document.getElementById('down').onclick = async () => { if (sel) { state = await api.manage({ op: 'move', id: sel, by: 1 }); renderList() } }
+document.getElementById('remove').onclick = async () => {
+  if (!sel) return
+  const i = state.entries.findIndex((e) => e.id === sel)
+  state = await api.manage({ op: 'remove', id: sel })
+  sel = state.entries[Math.min(i, state.entries.length - 1)]?.id ?? null
+  render()
+}
+
+api.load().then((r) => {
+  state = r.settings; templates = r.templates; themes = r.themes
+  document.getElementById('template').replaceChildren(...templates.map((t) => el('option', { value: t.id, textContent: t.name })))
+  sel = state.entries[0]?.id ?? null
+  render()
+})
+</script>
+</body>
+</html>

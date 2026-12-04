@@ -1,0 +1,35 @@
+/* Drafts dialog in the preferences window (uses the window's colour variables). */
+.bw-drafts {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8vh;
+  background: rgba(40, 30, 60, 0.22);
+}
+.bw-drafts .modal-dialog {
+  width: min(620px, 92vw);
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 40px rgba(60, 40, 90, 0.25);
+}
+.bw-drafts h2 { font-size: 16px; margin: 0 0 4px; color: var(--accent); }
+.bw-drafts .hint { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+.bw-drafts-list { list-style: none; margin: 0; padding: 0; overflow: auto; border-top: 1px solid var(--line); }
+.bw-draft { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 1px solid var(--line); }
+.bw-draft .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.bw-draft .meta { font-size: 12px; color: var(--muted); }
+.bw-draft .preview { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bw-drafts button { font: inherit; color: inherit; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px; }
+.bw-drafts button:hover { border-color: var(--accent); }
+.bw-drafts button.primary { background: var(--accent-soft); border-color: var(--accent); }
+.bw-drafts-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.bw-drafts .empty { padding: 16px 0; }

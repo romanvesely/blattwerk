@@ -1,0 +1,71 @@
+# Packaging for Linux, Windows and macOS (electron-builder). `npm run package` builds for the
+# running system into release/. Icons are taken from build/ (electron-builder defaults:
+# build/icon.icns, build/icon.ico, build/icons/<N>x<N>.png, build/icon.png).
+appId: io.github.romanvesely.blattwerk
+productName: blattwerk
+copyright: Copyright (c) 2026 romanvesely
+artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+directories:
+  output: release
+  buildResources: build
+
+# main, preload and renderer are bundled into out/ by vite; the only npm packages read at run
+# time are the spell check dictionaries (read with fs, so they work inside the asar) and the
+# ripgrep executable for the target system and architecture (installed by npm as an optional
+# dependency of @vscode/ripgrep; for another architecture install with npm ci --cpu=<arch>).
+asar: true
+files:
+  - package.json
+  - out/**
+  - "!out/**/*.map"
+  - themes/**
+  - src/renderer/base.css
+  - "!node_modules/**"
+  - node_modules/dictionary-de/**
+  - node_modules/dictionary-en/**
+  - node_modules/@vscode/ripgrep-${platform}-${arch}/**
+# executables must be real files: ripgrep is spawned as a child process
+asarUnpack:
+  - node_modules/@vscode/ripgrep-*/bin/**
+npmRebuild: false
+extraResources:
+  - LICENSE
+  - THIRD_PARTY_LICENSES
+# no auto-update: no update metadata (latest*.yml)
+publish: null
+
+fileAssociations:
+  - ext: [md, markdown]
+    name: Markdown document
+    description: Markdown document
+    mimeType: text/markdown
+
+linux:
+  target: [AppImage, tar.gz]
+  category: Office;TextEditor
+  # the desktop entry and the Wayland app_id share the name blattwerk (desktopName in package.json)
+  syncDesktopName: true
+  desktop:
+    entry:
+      Keywords: Markdown;Notes;Editor;
+
+appImage:
+  # ${arch} is x86_64 for AppImage; keep the same naming as the other packages
+  artifactName: ${productName}-${version}-linux-x64.${ext}
+
+win:
+  target: [nsis, zip]
+  # registry class of the association
+  fileAssociations:
+    - ext: [md, markdown]
+      name: blattwerk.markdown
+      description: Markdown document
+
+# one architecture per run (the running one, or --arm64 / --x64), each with its own ripgrep
+mac:
+  target: dmg
+  category: public.app-category.productivity
+  # ad hoc signature only: no developer certificate, no notarization
+  identity: "-"
+  hardenedRuntime: false
+  darkModeSupport: true

@@ -1,0 +1,57 @@
+/* Search bar. Layout and neutral defaults; colours from the theme variables. */
+#md-searchpanel {
+  position: fixed;
+  top: var(--title-bar-height, 0px);
+  right: 24px;
+  z-index: 20;
+  padding: 8px 10px;
+  display: flex;
+  background: var(--bg-color, #fff);
+  color: var(--text-color, #333);
+  border: 1px solid color-mix(in srgb, var(--text-color, #333) 18%, transparent);
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  font: 13px/1.4 system-ui, sans-serif;
+  box-sizing: border-box;
+  user-select: none;
+}
+#md-searchpanel[hidden] { display: none; }
+#md-searchpanel * { box-sizing: border-box; }
+#md-searchpanel [hidden] { display: none !important; }
+#searchpanel-search-group { display: flex; flex-direction: column; gap: 6px; }
+#md-searchpanel .ty-search-panel-row { display: flex; align-items: center; gap: 4px; }
+#md-searchpanel input.form-control {
+  width: 220px;
+  padding: 4px 8px;
+  border: 1px solid color-mix(in srgb, var(--text-color, #333) 22%, transparent);
+  border-radius: 4px;
+  background: var(--bg-color, #fff);
+  color: inherit;
+  font: inherit;
+  outline: none;
+  user-select: text;
+}
+#md-searchpanel input.form-control:focus { border-color: var(--primary-color, #a98bc9); }
+#md-searchpanel button {
+  min-width: 26px;
+  padding: 3px 7px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#md-searchpanel button:hover { background: color-mix(in srgb, var(--text-color, #333) 10%, transparent); }
+#md-searchpanel .searchpanel-search-option-btn.active {
+  background: color-mix(in srgb, var(--primary-color, #a98bc9) 25%, transparent);
+  border-color: var(--primary-color, #a98bc9);
+}
+#md-searchpanel #search-panel-status { min-width: 74px; text-align: right; opacity: 0.75; white-space: nowrap; padding: 0 4px; }
+#md-searchpanel #search-panel-status.empty { color: #c0392b; opacity: 1; }
+#md-searchpanel .ty-replace-panel-row button { border-color: color-mix(in srgb, var(--text-color, #333) 22%, transparent); }
+
+/* hits in the document */
+#write .md-search-hit { background: color-mix(in srgb, var(--primary-color, #a98bc9) 30%, transparent); border-radius: 2px; }
+#write .md-search-hit.md-search-select { background: color-mix(in srgb, var(--primary-color, #a98bc9) 65%, transparent); outline: 1px solid var(--primary-color, #a98bc9); }

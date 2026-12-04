@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title data-i18n="prefs.windowTitle">Preferences – blattwerk</title>
+<link rel="stylesheet" href="./prefs/prefs.css">
+</head>
+<body class="ty-preferences">
+<header class="window-header">
+  <h1 data-i18n="prefs.heading"></h1>
+  <input type="search" id="prefs-search" data-i18n-placeholder="prefs.search" data-i18n-label="prefs.searchLabel">
+</header>
+<div class="window-content">
+  <nav id="prefs-nav" class="nav-group" role="tablist"></nav>
+  <main id="prefs-main"></main>
+</div>
+<script type="module" src="./prefs/window.ts"></script>
+</body>
+</html>

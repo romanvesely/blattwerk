@@ -1,0 +1,88 @@
+/* Images: paragraph with only an image, dialogs, notices. Themes may restyle all of it. */
+
+/* A paragraph holding one image and nothing else stands centred. */
+#write p.md-image-only {
+  text-align: center;
+}
+
+#write p.md-image-only .md-image-preview.md-expand {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* dialogs: neutral fallback for themes without Bootstrap modal styles */
+.bw-image-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1040;
+  background: rgba(40, 30, 50, 0.25);
+}
+
+.bw-image-dialog {
+  position: fixed;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1050;
+  display: block;
+  width: min(34em, calc(100vw - 2em));
+}
+
+.bw-image-dialog .modal-content {
+  background: var(--bg-color, #fff);
+  color: var(--text-color, #333);
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  padding: 0.8em 1em;
+}
+
+.bw-image-dialog .modal-title {
+  margin: 0 0 0.5em;
+  font-size: 1.05em;
+}
+
+.bw-image-dialog .modal-body p {
+  margin: 0 0 0.6em;
+}
+
+.bw-image-dialog .modal-body pre {
+  max-height: 40vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-size: 0.85em;
+}
+
+.bw-image-dialog .form-control {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 6px;
+  font: inherit;
+}
+
+.bw-image-dialog .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5em;
+  margin-top: 0.8em;
+}
+
+#bw-image-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 3em;
+  transform: translateX(-50%);
+  z-index: 1060;
+  max-width: 80vw;
+  padding: 0.5em 1em;
+  border-radius: 6px;
+  background: rgba(60, 45, 75, 0.92);
+  color: #fff;
+  white-space: pre-wrap;
+  font-size: 0.9em;
+}
+
+#bw-image-toast.error {
+  background: rgba(150, 40, 70, 0.95);
+}

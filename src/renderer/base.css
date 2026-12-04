@@ -1,0 +1,215 @@
+/* blattwerk base stylesheet (#bg_css). Loaded before the theme: everything here is
+   what themes take for granted, with low enough weight that a theme can override it. */
+
+/* Variables the base reads; themes set them in :root and win because they load later. */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #333333;
+  --control-text-color: #555555;
+  --control-text-hover-color: #222222;
+  --side-bar-bg-color: #f6f6f6;
+  --primary-color: #8a6fc9;
+  --item-hover-bg-color: rgba(128, 128, 128, 0.12);
+  --item-hover-text-color: inherit;
+  --active-file-bg-color: rgba(128, 128, 128, 0.18);
+  --active-file-text-color: inherit;
+  --active-file-border-color: var(--primary-color);
+  --select-text-bg-color: rgba(120, 140, 220, 0.3);
+  --search-select-bg-color: rgba(255, 220, 120, 0.6);
+  --rawblock-edit-panel-bd: rgba(128, 128, 128, 0.25);
+  --window-border: 1px solid rgba(128, 128, 128, 0.3);
+  --monospace: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", "Liberation Mono", monospace;
+  --title-bar-height: 0px;
+  --node-fill: #f4f1fb;
+  --mermaid-theme: default;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* Runtime wrapper around #write (sidebar, panels and footer are its siblings in body). */
+content {
+  display: block;
+}
+
+/* Writing area: width and padding are the theme's business. */
+#write {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 860px;
+  min-height: calc(100vh - var(--title-bar-height));
+  margin: 0 auto;
+  padding: 40px 30px 120px;
+  outline: none;
+  white-space: pre-wrap;
+  white-space: break-spaces;
+  overflow-wrap: break-word;
+  font-variant-ligatures: none;
+  caret-color: var(--text-color);
+}
+
+#write ::selection {
+  background: var(--select-text-bg-color);
+}
+
+/* Leaf blocks: keep the line structure of the source. */
+#write .md-end-block {
+  white-space: pre-wrap;
+  white-space: break-spaces;
+  overflow-wrap: break-word;
+}
+
+/* Whitespace "like standard Markdown": spaces and single breaks collapse, except in the block with the
+   cursor (typing there needs the text as it is). The saved bytes do not change. */
+#write.bw-ws-collapse .md-end-block:not(pre):not(.md-rawblock):not(.md-focus) {
+  white-space: normal;
+}
+
+#write.bw-ws-collapse .md-end-block .md-focus {
+  white-space: pre-wrap;
+  white-space: break-spaces;
+}
+
+#write pre.md-fences,
+#write pre.md-rawblock {
+  white-space: pre;
+  overflow-x: auto;
+  font-family: var(--monospace);
+}
+
+#write pre.md-rawblock {
+  border: 1px solid var(--rawblock-edit-panel-bd);
+  padding: 0.5em 0.8em;
+}
+
+code, tt, kbd, samp {
+  font-family: var(--monospace);
+}
+
+/* Markdown characters: visible only while the cursor touches their element (.md-expand).
+   The editor marks the hidden ones with .md-hidden; it must win over any theme display rule. */
+#write .md-hidden {
+  display: none !important;
+}
+
+/* Native checkboxes and radio buttons in the theme's colour; without --primary-color the system colour stays. */
+input[type=checkbox], input[type=radio] { accent-color: var(--primary-color); }
+
+/* HTML entity away from the cursor: the source is hidden, the character comes from data-entity. */
+#write .md-entity:not(.md-expand)::before {
+  content: attr(data-entity);
+}
+
+/* Task marker `[ ]`: replaced by the checkbox, but still in the line with zero size. */
+#write .md-task-marker {
+  font-size: 0 !important;
+  letter-spacing: 0 !important;
+}
+
+#write .md-meta,
+#write .md-header-span {
+  color: color-mix(in srgb, var(--text-color) 45%, transparent);
+}
+
+/* Paragraphs in list items carry no extra margin of their own. */
+li > p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+li > :last-child {
+  margin-bottom: 0;
+}
+
+/* Task items: the checkbox stands in the marker column, the paragraph keeps the first line.
+   Low specificity on purpose: themes move the box with their own margins. */
+.md-task-list-item {
+  position: relative;
+  list-style-type: none;
+}
+
+.md-task-list-item > input {
+  position: absolute;
+  top: 0;
+  margin-left: -1.3em;
+  margin-top: calc(0.5lh - 0.45em);
+}
+
+/* Image preview: in place of the source while collapsed, below it while editing. */
+#write .md-image-preview {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: bottom;
+  user-select: none;
+}
+
+#write .md-image-preview img {
+  max-width: 100%;
+  vertical-align: bottom;
+}
+
+#write .md-image-preview.md-expand {
+  display: block;
+  margin: 0.4em 0 0;
+}
+
+/* A picture that does not load: show its source instead of a broken icon. */
+#write .md-image-preview.md-img-error {
+  display: none;
+}
+
+#write .md-img-error.md-image > .md-hidden {
+  display: inline !important;
+}
+
+#write .md-img-error.md-image {
+  color: #c0392b;
+}
+
+/* Tables */
+table.md-table {
+  border-collapse: collapse;
+}
+
+/* Focus mode: everything but the block with the cursor and its containers is dimmed. */
+.on-focus-mode #write > :not(.md-focus):not(.md-focus-container),
+.on-focus-mode #write .md-focus-container > :not(.md-focus):not(.md-focus-container) {
+  opacity: 0.35;
+  transition: opacity 0.2s;
+}
+
+/* Raw inline HTML and comments stay as source for now. */
+#write .md-comment {
+  opacity: 0.6;
+}
+
+/* ProseMirror internals the view needs. */
+#write .ProseMirror-hideselection *::selection {
+  background: transparent;
+}
+
+#write .ProseMirror-hideselection {
+  caret-color: transparent;
+}
+
+#write .ProseMirror-separator {
+  display: inline !important;
+  border: none !important;
+  margin: 0 !important;
+}
+
+#write img.ProseMirror-separator {
+  display: inline !important;
+}
+
+/* No ligatures anywhere when printing or exporting to PDF */
+@media print {
+  * { font-variant-ligatures: none !important; }
+}

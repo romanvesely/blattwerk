@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>blattwerk – a WYSIWYG Markdown editor</title>
+<meta name="description" content="blattwerk is a WYSIWYG Markdown editor for Linux, macOS and Windows. You write in a formatted document, and the file stays plain Markdown.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fdfbfe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f1b27" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #fdfbfe;
+    --bg-band: #f6f1fa;
+    --surface: #ffffff;
+    --text: #3a3344;
+    --muted: #6f6380;
+    --heading: #5e4486;
+    --accent: #9a5a9c;
+    --rose-soft: #fbe3f0;
+    --lilac-soft: #f1ebf9;
+    --line: #e7dcef;
+    --button-text: #2e2538;
+    --button-bg: linear-gradient(135deg, #f3bfdd 0%, #d9b8ea 55%, #b9a0e4 100%);
+    --button-ghost: #ffffff;
+    --shadow: 0 1px 2px rgba(94, 68, 134, 0.08), 0 12px 32px rgba(94, 68, 134, 0.12);
+    --glow: radial-gradient(60rem 28rem at 50% -6rem, #f7d6ea 0%, rgba(247, 214, 234, 0) 70%),
+            radial-gradient(40rem 24rem at 90% 10rem, #e6dbf7 0%, rgba(230, 219, 247, 0) 70%);
+    --font: system-ui, -apple-system, "Segoe UI", "Adwaita Sans", "Noto Sans", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1f1b27;
+      --bg-band: #191621;
+      --surface: #262130;
+      --text: #e4dcee;
+      --muted: #ab9fba;
+      --heading: #d5bdf3;
+      --accent: #f0a9d2;
+      --rose-soft: #3a2a3c;
+      --lilac-soft: #2a2434;
+      --line: #3b3248;
+      --button-ghost: #2a2434;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
+      --glow: radial-gradient(60rem 28rem at 50% -6rem, #3d2a42 0%, rgba(61, 42, 66, 0) 70%),
+              radial-gradient(40rem 24rem at 90% 10rem, #2e2645 0%, rgba(46, 38, 69, 0) 70%);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--glow), var(--bg);
+    background-repeat: no-repeat;
+    color: var(--text);
+    font: 1.0625rem/1.6 var(--font);
+  }
+
+  img { display: block; max-width: 100%; height: auto; }
+
+  a { color: var(--accent); text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible, .button:focus-visible { outline: 3px solid #b99ae0; outline-offset: 3px; }
+
+  code { font-family: var(--mono); font-size: 0.9em; background: var(--lilac-soft); padding: 0.1em 0.35em; border-radius: 0.3em; white-space: nowrap; }
+
+  .wrap { width: 100%; max-width: 68rem; margin: 0 auto; padding-inline: 1.25rem; }
+
+  /* top bar */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; color: var(--heading); font-weight: 650; text-decoration: none; }
+  .brand img { width: 2rem; height: 2rem; }
+  .top nav a { color: var(--muted); text-decoration: none; font-weight: 550; }
+  .top nav a:hover { color: var(--heading); }
+
+  /* hero */
+  .hero { text-align: center; padding-block: 3rem 2.5rem; }
+  .hero .icon { width: 7.5rem; height: 7.5rem; margin: 0 auto 1.25rem; filter: drop-shadow(0 10px 24px rgba(169, 141, 220, 0.35)); }
+  h1 { margin: 0; color: var(--heading); font-size: clamp(2.6rem, 8vw, 4rem); line-height: 1.05; letter-spacing: -0.03em; font-weight: 750; }
+  .lead { max-width: 36rem; margin: 1rem auto 0; font-size: clamp(1.1rem, 2.6vw, 1.3rem); color: var(--text); }
+
+  .downloads { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
+  .button {
+    display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    min-width: 11.5rem; padding: 0.7rem 1.2rem; border-radius: 0.9rem;
+    background: var(--button-bg); color: var(--button-text); text-decoration: none;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 6px 18px rgba(169, 141, 220, 0.3);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .button:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 10px 24px rgba(169, 141, 220, 0.4); }
+  .button strong { font-size: 1.05rem; font-weight: 650; }
+  .button span { font-size: 0.85rem; opacity: 0.8; }
+  .meta { margin-top: 1rem; font-size: 0.9rem; color: var(--muted); }
+
+  /* screenshots */
+  .shot {
+    margin: 0; border-radius: 0.9rem; overflow: hidden;
+    border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow);
+  }
+  .demo { margin-top: 1rem; }
+
+  section { padding-block: 3.5rem; }
+  h2 { margin: 0 0 0.6rem; color: var(--heading); font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.2; letter-spacing: -0.015em; }
+  h3 { margin: 0 0 0.5rem; color: var(--heading); font-size: 1.3rem; line-height: 1.3; }
+  p { margin: 0 0 0.8rem; }
+  .intro { max-width: 40rem; color: var(--muted); }
+
+  .features { display: grid; gap: 4rem; margin-top: 2.5rem; }
+  .feature { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 2.5rem; align-items: center; }
+  .feature:nth-child(even) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .feature:nth-child(even) .shot { order: 2; }
+  .feature .text p:last-child { margin-bottom: 0; }
+
+  .band { background: var(--bg-band); border-block: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .card { padding: 1.1rem 1.2rem; border-radius: 0.9rem; background: var(--surface); border: 1px solid var(--line); }
+  .card:nth-child(3n+1) { background: linear-gradient(var(--rose-soft), var(--surface) 70%); }
+  .card:nth-child(3n+2) { background: linear-gradient(var(--lilac-soft), var(--surface) 70%); }
+  .card h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+  .card p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+
+  .closing { text-align: center; }
+  .closing .intro { margin-inline: auto; }
+  .closing .downloads { margin-top: 1.5rem; }
+
+  footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
+
+  @media (max-width: 52rem) {
+    .feature, .feature:nth-child(even) { grid-template-columns: 1fr; gap: 1.25rem; }
+    .feature:nth-child(even) .shot { order: 0; }
+    .features { gap: 3rem; }
+  }
+
+  @media (max-width: 30rem) {
+    body { font-size: 1rem; }
+    .hero { padding-block: 2rem 1.5rem; }
+    .hero .icon { width: 6rem; height: 6rem; }
+    .downloads { flex-direction: column; align-items: stretch; }
+    .button { min-width: 0; }
+    section { padding-block: 2.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button { transition: none; }
+    .button:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32">blattwerk</a>
+  <nav><a href="https://github.com/romanvesely/blattwerk">Source on GitHub</a></nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <img class="icon" src="icon.svg" alt="blattwerk icon" width="120" height="120">
+    <h1>blattwerk</h1>
+    <p class="lead">A WYSIWYG Markdown editor for Linux, macOS and Windows. You write in a formatted document, and the file stays plain Markdown.</p>
+
+    <div class="downloads">
+      <a class="button" href="https://github.com/romanvesely/blattwerk/releases/latest"><strong>Linux</strong><span>AppImage or tar.gz, x64</span></a>
+      <a class="button" href="https://github.com/romanvesely/blattwerk/releases/latest"><strong>macOS</strong><span>dmg, Apple silicon or Intel</span></a>
+      <a class="button" href="https://github.com/romanvesely/blattwerk/releases/latest"><strong>Windows</strong><span>Installer or zip, x64</span></a>
+    </div>
+    <p class="meta">Version 0.1.0 · MIT license · Packages are not signed, see <a href="https://github.com/romanvesely/blattwerk#first-start">first start</a>.</p>
+
+    <figure class="shot demo">
+      <img src="demo.gif" alt="Typing Markdown in blattwerk: headings, lists and a table take shape while typing" width="1600" height="1000">
+    </figure>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>Writing without switching views</h2>
+      <p class="intro">There is no split between editor and preview. The Markdown symbols of the part under the cursor unfold, so you can edit them directly; everywhere else you see the result.</p>
+
+      <div class="features">
+        <div class="feature">
+          <figure class="shot">
+            <picture>
+              <source srcset="hero-dark.png" media="(prefers-color-scheme: dark)">
+              <img src="hero-light.png" alt="A document with headings, a table, code and math in blattwerk" width="1600" height="1000">
+            </picture>
+          </figure>
+          <div class="text">
+            <h3>Light and dark</h3>
+            <p>Two pastel themes come with the app, and it follows the system's light or dark mode. A theme is a plain CSS file in the theme folder, and your own CSS can be added on top.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <figure class="shot">
+            <img src="sidebar.png" alt="The sidebar with the file tree next to a document" width="1600" height="1000">
+          </figure>
+          <div class="text">
+            <h3>Sidebar and search</h3>
+            <p>The sidebar shows the outline of the document, or the open folder as a list or a tree. Quick open finds files by name, search in files looks through all Markdown files of the folder.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <figure class="shot">
+            <img src="focus-mode.png" alt="Focus mode: only the current paragraph is at full strength" width="1600" height="1000">
+          </figure>
+          <div class="text">
+            <h3>Focus and typewriter mode</h3>
+            <p>Focus mode dims everything except the paragraph you are writing. Typewriter mode keeps the current line in the middle of the window.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <figure class="shot">
+            <img src="source-mode.png" alt="Source code mode showing the Markdown text" width="1600" height="1000">
+          </figure>
+          <div class="text">
+            <h3>Source code mode</h3>
+            <p>One key shows the whole document as Markdown text with syntax highlighting, and switches back. The file is saved as you wrote it: unchanged parts stay exactly as they were.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <figure class="shot">
+            <img src="export.png" alt="The export settings with PDF options" width="1600" height="1000">
+          </figure>
+          <div class="text">
+            <h3>Export</h3>
+            <p>PDF, HTML and PNG work out of the box, with paper size, margins, header and footer for PDF. With Pandoc installed you also get Word, OpenDocument, EPUB, LaTeX and more, and import from those formats.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <figure class="shot">
+            <img src="preferences.png" alt="The preferences window" width="1600" height="1000">
+          </figure>
+          <div class="text">
+            <h3>Preferences</h3>
+            <p>Settings for files, appearance, the editor, images, Markdown syntax and export, with a search field. Keyboard shortcuts can be changed in a configuration file. The interface is in English or German.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>What a document can hold</h2>
+      <div class="grid">
+        <div class="card"><h3>Tables</h3><p>Insert, move rows and columns, align, Tab to the next cell.</p></div>
+        <div class="card"><h3>Code</h3><p>Fenced code blocks with syntax highlighting and optional line numbers.</p></div>
+        <div class="card"><h3>Math</h3><p>Formulas rendered with MathJax, with optional equation numbering.</p></div>
+        <div class="card"><h3>Diagrams</h3><p>Mermaid, flowchart and sequence diagrams, saved as SVG or PNG.</p></div>
+        <div class="card"><h3>Task lists</h3><p>Check boxes you can click, written as <code>- [ ]</code> and <code>- [x]</code>.</p></div>
+        <div class="card"><h3>Footnotes and alerts</h3><p>Footnotes, and alert boxes for notes, tips and warnings.</p></div>
+        <div class="card"><h3>Images</h3><p>Paste, drop or insert; copied next to the document if you like.</p></div>
+        <div class="card"><h3>Front matter</h3><p>YAML front matter and a table of contents from <code>[toc]</code>.</p></div>
+        <div class="card"><h3>Spelling</h3><p>Spell checking for English and German, emoji short codes.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <h2>Get blattwerk</h2>
+      <p class="intro">Free and open source under the MIT license.</p>
+      <div class="downloads">
+        <a class="button" href="https://github.com/romanvesely/blattwerk/releases/latest"><strong>Download</strong><span>All packages, version 0.1.0</span></a>
+        <a class="button" href="https://github.com/romanvesely/blattwerk"><strong>Source code</strong><span>github.com/romanvesely/blattwerk</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>blattwerk · MIT license</span>
+    <span><a href="https://github.com/romanvesely/blattwerk">Repository</a> · <a href="https://github.com/romanvesely/blattwerk/blob/main/CHANGELOG.md">Changelog</a> · <a href="https://github.com/romanvesely/blattwerk/issues">Issues</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

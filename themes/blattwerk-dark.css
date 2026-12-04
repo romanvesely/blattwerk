@@ -1,0 +1,441 @@
+/* blattwerk – dark theme. Pastels on deep plum: rose, lilac, purple. */
+
+:root {
+  color-scheme: dark;
+  --bg-color: #1f1b27;
+  --text-color: #e4dcee;
+  --heading-color: #d5bdf3;
+  --accent-color: #f0a9d2;
+  --accent-soft: #3a2a3c;
+  --lilac-soft: #2a2434;
+  --line-color: #3b3248;
+  --muted-color: #9a8ea9;
+  --control-text-color: #c9bed6;
+  --control-text-hover-color: #f2ecf8;
+  --side-bar-bg-color: #191621;
+  --primary-color: #b99ae0;
+  --item-hover-bg-color: #2d2638;
+  --item-hover-text-color: #f2ecf8;
+  --active-file-bg-color: #332a40;
+  --active-file-text-color: #f2ecf8;
+  --active-file-border-color: #c9a8ec;
+  --select-text-bg-color: rgba(185, 154, 224, 0.32);
+  --search-select-bg-color: #6d3f60;
+  --rawblock-edit-panel-bd: #3f3550;
+  --node-fill: #2a2434;
+  --mermaid-theme: base;
+  /* Mermaid: base scheme, dark pastel colours (rose, lilac, purple), passed on as themeVariables */
+  --mermaid-var-darkMode: true;
+  --mermaid-var-fontFamily: "Inter", "Adwaita Sans", "Noto Sans", sans-serif;
+  --mermaid-var-background: #1f1b27;
+  --mermaid-var-primaryColor: #362d49;
+  --mermaid-var-primaryTextColor: #e4dcee;
+  --mermaid-var-primaryBorderColor: #b99ae0;
+  --mermaid-var-secondaryColor: #3a2a3c;
+  --mermaid-var-secondaryTextColor: #e4dcee;
+  --mermaid-var-secondaryBorderColor: #f0a9d2;
+  --mermaid-var-tertiaryColor: #2a2434;
+  --mermaid-var-tertiaryTextColor: #e4dcee;
+  --mermaid-var-tertiaryBorderColor: #4a3e5c;
+  --mermaid-var-lineColor: #c9b3ea;
+  --mermaid-var-arrowheadColor: #c9b3ea;
+  --mermaid-var-textColor: #e4dcee;
+  --mermaid-var-titleColor: #d5bdf3;
+  --mermaid-var-mainBkg: #362d49;
+  --mermaid-var-nodeBkg: #362d49;
+  --mermaid-var-nodeBorder: #b99ae0;
+  --mermaid-var-nodeTextColor: #e4dcee;
+  --mermaid-var-clusterBkg: #252030;
+  --mermaid-var-clusterBorder: #4a3e5c;
+  --mermaid-var-defaultLinkColor: #c9b3ea;
+  --mermaid-var-edgeLabelBackground: #1f1b27;
+  --mermaid-var-noteBkgColor: #3a2a3c;
+  --mermaid-var-noteTextColor: #e4dcee;
+  --mermaid-var-noteBorderColor: #f0a9d2;
+  --mermaid-var-actorBkg: #362d49;
+  --mermaid-var-actorBorder: #b99ae0;
+  --mermaid-var-actorTextColor: #e4dcee;
+  --mermaid-var-actorLineColor: #b99ae0;
+  --mermaid-var-signalColor: #c9b3ea;
+  --mermaid-var-signalTextColor: #e4dcee;
+  --mermaid-var-labelBoxBkgColor: #362d49;
+  --mermaid-var-labelBoxBorderColor: #b99ae0;
+  --mermaid-var-labelTextColor: #e4dcee;
+  --mermaid-var-loopTextColor: #e4dcee;
+  --mermaid-var-activationBkgColor: #3a2a3c;
+  --mermaid-var-activationBorderColor: #f0a9d2;
+  --mermaid-var-sequenceNumberColor: #1f1b27;
+  --mermaid-var-sectionBkgColor: #2f2840;
+  --mermaid-var-altSectionBkgColor: #1f1b27;
+  --mermaid-var-sectionBkgColor2: #3a2a3c;
+  --mermaid-var-excludeBkgColor: #2a2434;
+  --mermaid-var-taskBkgColor: #5f4b85;
+  --mermaid-var-taskBorderColor: #b99ae0;
+  --mermaid-var-taskTextColor: #f2ecf8;
+  --mermaid-var-taskTextLightColor: #f2ecf8;
+  --mermaid-var-taskTextDarkColor: #f2ecf8;
+  --mermaid-var-taskTextOutsideColor: #e4dcee;
+  --mermaid-var-taskTextClickableColor: #d5bdf3;
+  --mermaid-var-activeTaskBkgColor: #7a4a6c;
+  --mermaid-var-activeTaskBorderColor: #f0a9d2;
+  --mermaid-var-doneTaskBkgColor: #3b3248;
+  --mermaid-var-doneTaskBorderColor: #4a3e5c;
+  --mermaid-var-critBkgColor: #8a3f6c;
+  --mermaid-var-critBorderColor: #f0a9d2;
+  --mermaid-var-todayLineColor: #f0a9d2;
+  --mermaid-var-gridColor: #3b3248;
+  --mermaid-var-vertLineColor: #b99ae0;
+  --mermaid-var-labelBackgroundColor: #1f1b27;
+  --mermaid-var-stateBkg: #362d49;
+  --mermaid-var-stateLabelColor: #e4dcee;
+  --mermaid-var-compositeBackground: #1f1b27;
+  --mermaid-var-altBackground: #2a2434;
+  --mermaid-var-compositeTitleBackground: #362d49;
+  --mermaid-var-compositeBorder: #4a3e5c;
+  --mermaid-var-innerEndBackground: #b99ae0;
+  --mermaid-var-specialStateColor: #c9b3ea;
+  --mermaid-var-transitionColor: #c9b3ea;
+  --mermaid-var-transitionLabelColor: #e4dcee;
+  --mermaid-var-errorBkgColor: #3a2a3c;
+  --mermaid-var-errorTextColor: #f6c2dc;
+  --mermaid-var-classText: #e4dcee;
+  --mermaid-var-scaleLabelColor: #1f1b27;
+  --mermaid-var-personBkg: #362d49;
+  --mermaid-var-personBorder: #b99ae0;
+  --mermaid-var-rowOdd: #1f1b27;
+  --mermaid-var-rowEven: #2a2434;
+  --mermaid-var-attributeBackgroundColorOdd: #1f1b27;
+  --mermaid-var-attributeBackgroundColorEven: #2a2434;
+  --mermaid-var-requirementBackground: #362d49;
+  --mermaid-var-requirementBorderColor: #b99ae0;
+  --mermaid-var-requirementTextColor: #e4dcee;
+  --mermaid-var-relationColor: #c9b3ea;
+  --mermaid-var-relationLabelBackground: #1f1b27;
+  --mermaid-var-relationLabelColor: #e4dcee;
+  --mermaid-var-archEdgeColor: #c9b3ea;
+  --mermaid-var-archEdgeArrowColor: #c9b3ea;
+  --mermaid-var-archGroupBorderColor: #b99ae0;
+  --mermaid-var-quadrant1Fill: #2f2840;
+  --mermaid-var-quadrant2Fill: #3a2a3c;
+  --mermaid-var-quadrant3Fill: #2a2434;
+  --mermaid-var-quadrant4Fill: #252030;
+  --mermaid-var-quadrant1TextFill: #e4dcee;
+  --mermaid-var-quadrant2TextFill: #e4dcee;
+  --mermaid-var-quadrant3TextFill: #e4dcee;
+  --mermaid-var-quadrant4TextFill: #e4dcee;
+  --mermaid-var-quadrantPointFill: #c9a8ec;
+  --mermaid-var-quadrantPointTextFill: #e4dcee;
+  --mermaid-var-quadrantXAxisTextFill: #e4dcee;
+  --mermaid-var-quadrantYAxisTextFill: #e4dcee;
+  --mermaid-var-quadrantInternalBorderStrokeFill: #4a3e5c;
+  --mermaid-var-quadrantExternalBorderStrokeFill: #b99ae0;
+  --mermaid-var-quadrantTitleFill: #d5bdf3;
+  --mermaid-var-commitLabelColor: #e4dcee;
+  --mermaid-var-commitLabelBackground: #362d49;
+  --mermaid-var-tagLabelColor: #e4dcee;
+  --mermaid-var-tagLabelBackground: #3a2a3c;
+  --mermaid-var-tagLabelBorder: #f0a9d2;
+  --mermaid-var-branchLabelColor: #e4dcee;
+  --mermaid-var-emUiFill: #2a2434;
+  --mermaid-var-emUiStroke: #4a3e5c;
+  --mermaid-var-emProcessorFill: #362d49;
+  --mermaid-var-emProcessorStroke: #b99ae0;
+  --mermaid-var-emReadModelFill: #3a2a3c;
+  --mermaid-var-emReadModelStroke: #f0a9d2;
+  --mermaid-var-emCommandFill: #5f4b85;
+  --mermaid-var-emCommandStroke: #c9a8ec;
+  --mermaid-var-emEventFill: #7a4a6c;
+  --mermaid-var-emEventStroke: #f0a9d2;
+  --mermaid-var-emSwimlaneBackgroundOdd: #252030;
+  --mermaid-var-emSwimlaneBackgroundStroke: #3b3248;
+  --mermaid-var-emArrowhead: #c9b3ea;
+  --mermaid-var-emRelationStroke: #c9b3ea;
+  --mermaid-var-cScale0: #b99ae0;
+  --mermaid-var-cScale1: #f0a9d2;
+  --mermaid-var-cScale2: #9d84c8;
+  --mermaid-var-cScale3: #e48fbf;
+  --mermaid-var-cScale4: #cdb5ee;
+  --mermaid-var-cScale5: #c97fab;
+  --mermaid-var-cScale6: #a98bd8;
+  --mermaid-var-cScale7: #f5c4e0;
+  --mermaid-var-cScale8: #8f74c2;
+  --mermaid-var-cScale9: #dcb4e8;
+  --mermaid-var-cScale10: #b48ad0;
+  --mermaid-var-cScale11: #e6a3c7;
+  --mermaid-var-fillType0: #b99ae0;
+  --mermaid-var-fillType1: #f0a9d2;
+  --mermaid-var-fillType2: #9d84c8;
+  --mermaid-var-fillType3: #e48fbf;
+  --mermaid-var-fillType4: #cdb5ee;
+  --mermaid-var-fillType5: #c97fab;
+  --mermaid-var-fillType6: #a98bd8;
+  --mermaid-var-fillType7: #f5c4e0;
+  --mermaid-var-pie1: #f0a9d2;
+  --mermaid-var-pie2: #b99ae0;
+  --mermaid-var-pie3: #9d84c8;
+  --mermaid-var-pie4: #e48fbf;
+  --mermaid-var-pie5: #cdb5ee;
+  --mermaid-var-pie6: #c97fab;
+  --mermaid-var-pie7: #a98bd8;
+  --mermaid-var-pie8: #f5c4e0;
+  --mermaid-var-pie9: #8f74c2;
+  --mermaid-var-pie10: #dcb4e8;
+  --mermaid-var-pie11: #b48ad0;
+  --mermaid-var-pie12: #e6a3c7;
+  --mermaid-var-pieTitleTextColor: #d5bdf3;
+  --mermaid-var-pieSectionTextColor: #1f1b27;
+  --mermaid-var-pieLegendTextColor: #e4dcee;
+  --mermaid-var-pieStrokeColor: #1f1b27;
+  --mermaid-var-pieOuterStrokeColor: #4a3e5c;
+  --mermaid-var-pieOpacity: 1;
+  --mermaid-var-venn1: #b99ae0;
+  --mermaid-var-venn2: #f0a9d2;
+  --mermaid-var-venn3: #9d84c8;
+  --mermaid-var-venn4: #e48fbf;
+  --mermaid-var-venn5: #cdb5ee;
+  --mermaid-var-venn6: #c97fab;
+  --mermaid-var-venn7: #a98bd8;
+  --mermaid-var-venn8: #f5c4e0;
+  --mermaid-var-vennTitleTextColor: #d5bdf3;
+  --mermaid-var-vennSetTextColor: #e4dcee;
+  --mermaid-var-git0: #b99ae0;
+  --mermaid-var-gitInv0: #e9dcf8;
+  --mermaid-var-gitBranchLabel0: #1f1b27;
+  --mermaid-var-git1: #f0a9d2;
+  --mermaid-var-gitInv1: #fbe3f0;
+  --mermaid-var-gitBranchLabel1: #1f1b27;
+  --mermaid-var-git2: #9d84c8;
+  --mermaid-var-gitInv2: #efe6f7;
+  --mermaid-var-gitBranchLabel2: #1f1b27;
+  --mermaid-var-git3: #e48fbf;
+  --mermaid-var-gitInv3: #f8d3e6;
+  --mermaid-var-gitBranchLabel3: #1f1b27;
+  --mermaid-var-git4: #cdb5ee;
+  --mermaid-var-gitInv4: #e3d4f5;
+  --mermaid-var-gitBranchLabel4: #1f1b27;
+  --mermaid-var-git5: #c97fab;
+  --mermaid-var-gitInv5: #f6c9e3;
+  --mermaid-var-gitBranchLabel5: #1f1b27;
+  --mermaid-var-git6: #a98bd8;
+  --mermaid-var-gitInv6: #ddd0f4;
+  --mermaid-var-gitBranchLabel6: #1f1b27;
+  --mermaid-var-git7: #f5c4e0;
+  --mermaid-var-gitInv7: #fbe3f0;
+  --mermaid-var-gitBranchLabel7: #1f1b27;
+  --mermaid-var-xyChart-plotColorPalette: #b99ae0,#f0a9d2,#9d84c8,#e48fbf,#cdb5ee,#c97fab,#a98bd8,#f5c4e0;
+  --mermaid-var-xyChart-backgroundColor: #1f1b27;
+  --mermaid-var-xyChart-titleColor: #d5bdf3;
+  /* js-sequence-diagrams and flowchart.js: the theme font, dark pastels instead of black and white */
+  --sequence-font-family: "Inter", "Adwaita Sans", "Noto Sans", sans-serif;
+  --sequence-font-size: 15;
+  --sequence-line-color: #c9b3ea;
+  --sequence-element-color: #b99ae0;
+  --sequence-fill: #362d49;
+  --sequence-font-color: #e4dcee;
+  --flow-font-family: "Inter", "Adwaita Sans", "Noto Sans", sans-serif;
+  --flow-font-size: 14;
+  --flow-font-color: #e4dcee;
+  --flow-line-color: #c9b3ea;
+  --flow-line-width: 2;
+  --flow-element-color: #b99ae0;
+  --flow-fill: #2a2434;
+  --flow-start-fill: #3a2a3c;
+  --flow-start-element-color: #f0a9d2;
+  --flow-end-fill: #3a2a3c;
+  --flow-end-element-color: #f0a9d2;
+  --flow-condition-fill: #362d49;
+  --flow-inputoutput-fill: #2f2840;
+  --flow-input-fill: #2f2840;
+  --flow-output-fill: #2f2840;
+  --flow-subroutine-fill: #332a40;
+  --flow-parallel-fill: #2f2840;
+  --monospace: "JetBrains Mono", "JetBrainsMono Nerd Font", "Adwaita Mono", "DejaVu Sans Mono", monospace;
+  --text-font: "Inter", "Adwaita Sans", "Noto Sans", "Cantarell", "DejaVu Sans", sans-serif;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--text-font);
+}
+
+#write {
+  max-width: 820px;
+  padding: 56px 48px 140px;
+  background: var(--bg-color);
+  line-height: 1.72;
+  font-size: 1rem;
+}
+
+@media (min-width: 1400px) {
+  #write { max-width: 900px; }
+}
+
+#write p { margin: 0.75em 0; }
+#write li > p { margin: 0; }
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--heading-color);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 1.6em 0 0.6em;
+}
+
+#write > h1:first-child, #write > h2:first-child { margin-top: 0.4em; }
+
+h1 { font-size: 2rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.55rem; padding-bottom: 0.25em; border-bottom: 1px solid var(--line-color); }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.08rem; }
+h5 { font-size: 1rem; }
+h6 { font-size: 0.95rem; color: var(--muted-color); }
+
+#write .md-header-span,
+#write .md-meta { color: var(--muted-color); }
+
+strong { font-weight: 650; color: inherit; }
+em { font-style: italic; }
+del { color: var(--muted-color); }
+
+#write a { color: var(--accent-color); text-decoration: none; border-bottom: 1px solid #6e4a66; }
+#write a:hover { border-bottom-color: var(--accent-color); }
+
+code, tt {
+  font-family: var(--monospace);
+  font-size: 0.88em;
+  background: var(--lilac-soft);
+  color: #e0c6f7;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+#write pre.md-fences {
+  font-family: var(--monospace);
+  font-size: 0.88em;
+  line-height: 1.55;
+  background: var(--lilac-soft);
+  border: 1px solid var(--line-color);
+  border-radius: 8px;
+  padding: 0.9em 1.1em;
+  margin: 1em 0;
+}
+
+blockquote {
+  margin: 1em 0;
+  padding: 0.2em 1.1em;
+  border-left: 4px solid #a2668f;
+  background: #261f2c;
+  border-radius: 0 8px 8px 0;
+  color: #cfc3db;
+}
+
+/* Alerts in pastels, one colour per kind: light blue, mint, purple, lilac, rose */
+#write .md-alert {
+  margin: 1em 0;
+  padding: 0.2em 1.1em;
+  border-left: 4px solid var(--alert-border);
+  background: var(--alert-bg);
+  border-radius: 0 8px 8px 0;
+}
+#write .md-alert-note { --alert-color: #a9c8f0; --alert-border: #5f86b8; --alert-bg: #1e2532; }
+#write .md-alert-tip { --alert-color: #9ad9bd; --alert-border: #4f8f74; --alert-bg: #1c2a26; }
+#write .md-alert-important { --alert-color: #c4adf0; --alert-border: #7d63b3; --alert-bg: #241f33; }
+#write .md-alert-warning { --alert-color: #e2b5e5; --alert-border: #9a6a9e; --alert-bg: #2a1f2c; }
+#write .md-alert-caution { --alert-color: #f2a9ca; --alert-border: #b0587f; --alert-bg: #2e1d26; }
+
+hr {
+  border: none;
+  height: 2px;
+  background: linear-gradient(to right, #7c4f6f, #5e4a80);
+  margin: 2em 0;
+}
+
+ul, ol { padding-left: 1.7em; margin: 0.6em 0; }
+li { margin: 0.2em 0; }
+li::marker { color: #c9a8ec; }
+
+table.md-table, #write table {
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+
+th, td {
+  border: 1px solid var(--line-color);
+  padding: 0.4em 0.8em;
+}
+
+th { background: var(--lilac-soft); color: var(--heading-color); font-weight: 600; }
+tr:nth-child(2n) td { background: #241f2d; }
+
+mark { background: #6a3d5e; color: inherit; padding: 0 0.15em; border-radius: 3px; }
+kbd {
+  display: inline-block; padding: 0.05em 0.45em; font-size: 0.85em; line-height: 1.4;
+  background: var(--lilac-soft); color: var(--heading-color);
+  border: 1px solid var(--line-color); border-bottom-width: 2px; border-radius: 5px;
+}
+
+.md-image > .md-meta { font-family: var(--monospace); font-size: 0.85em; }
+#write .md-image-preview img { border-radius: 6px; }
+
+::selection { background: var(--select-text-bg-color); }
+
+.md-task-list-item > input { accent-color: #c9a8ec; }
+
+/* code tokens: lilac, rose, soft blue */
+.cm-s-inner .cm-keyword, .cm-s-inner .cm-header { color: #c9a8ec; }
+.cm-s-inner .cm-atom, .cm-s-inner .cm-number { color: #f0a9d2; }
+.cm-s-inner .cm-def, .cm-s-inner .cm-property, .cm-s-inner .cm-attribute { color: #a9bdf0; }
+.cm-s-inner .cm-string, .cm-s-inner .cm-string-2 { color: #9fd8c4; }
+.cm-s-inner .cm-comment { color: #8a7e98; font-style: italic; }
+.cm-s-inner .cm-builtin, .cm-s-inner .cm-tag { color: #f4b8dc; }
+.cm-s-inner .cm-variable-2, .cm-s-inner .cm-variable-3, .cm-s-inner .cm-type { color: #d5bdf3; }
+.cm-s-inner .cm-operator, .cm-s-inner .cm-bracket, .cm-s-inner .cm-meta { color: #b8acc6; }
+
+/* Window title bar (unibody window style): quiet, in the colour of the writing area */
+#top-titlebar {
+  background: var(--bg-color);
+  color: var(--muted-color);
+}
+#top-titlebar #w-titlebar-title {
+  color: var(--control-text-color);
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+}
+#top-titlebar .bw-title-dirty {
+  color: var(--accent-color);
+}
+#top-titlebar .toolbar-icon {
+  opacity: 1;
+}
+#top-titlebar .toolbar-icon:hover {
+  background: var(--item-hover-bg-color);
+  color: var(--control-text-hover-color);
+}
+#top-titlebar #w-close:hover {
+  background: #c4588a;
+  color: #fff;
+}
+
+/* Code without ligatures: => stays =>, not ⇒ */
+code, tt, kbd, samp,
+#write pre.md-fences, #write pre.md-fences .CodeMirror, #write pre.md-fences .CodeMirror pre,
+#typora-source, #typora-source .CodeMirror, #typora-source .CodeMirror pre,
+.md-image > .md-meta {
+  font-variant-ligatures: none;
+}
+
+/* PDF: the whole page in the theme colour, including the margin outside the content */
+@page {
+  background: #1f1b27;
+}
+
+@media print {
+  html, body, #write {
+    background: #1f1b27;
+  }
+}

@@ -1,0 +1,121 @@
+/* Title bar of the unibody window style. Layout and neutral defaults; themes colour #top-titlebar,
+   its buttons and #w-close:hover. The bar keeps its size when the page is zoomed (--bw-zoom). */
+
+body.bw-unibody {
+  --bw-title-bar-size: 30px;
+  --title-bar-height: calc(var(--bw-title-bar-size) / var(--bw-zoom, 1));
+}
+/* room for the system buttons on the left (hidden inset title bar) */
+body.mac-seamless-mode {
+  --bw-title-bar-size: 38px;
+}
+body.bw-unibody.bw-fullscreen {
+  --title-bar-height: 0px;
+}
+
+/* the document scrolls below the bar (and above the status bar), not the whole page */
+body.bw-unibody {
+  overflow: hidden;
+}
+body.bw-unibody > content {
+  position: fixed;
+  top: var(--title-bar-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+}
+body.bw-unibody.show-footer > content {
+  bottom: var(--bw-footer-height);
+  padding-bottom: 0;
+}
+
+#top-titlebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--bw-title-bar-size);
+  zoom: calc(1 / var(--bw-zoom, 1));
+  z-index: 50;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  box-sizing: border-box;
+  background: var(--bg-color);
+  color: var(--control-text-color);
+  font: 12.5px/1 system-ui, sans-serif;
+  user-select: none;
+  -webkit-app-region: drag;
+}
+body.bw-fullscreen #top-titlebar {
+  display: none;
+}
+
+#w-titlebar-left,
+#w-titlebar-right {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  z-index: 1;
+}
+.mac-seamless-mode #w-titlebar-left {
+  width: 78px;
+}
+
+/* the file name, centred on the whole window whatever the buttons take */
+#w-titlebar-title {
+  position: absolute;
+  left: 130px;
+  right: 130px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+#w-titlebar-title .bw-title-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#top-titlebar .toolbar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0.75;
+  cursor: default;
+  -webkit-app-region: no-drag;
+}
+#top-titlebar .toolbar-icon[hidden] {
+  display: none;
+}
+#top-titlebar #w-menu-btn {
+  width: 38px;
+}
+#top-titlebar .toolbar-icon:hover {
+  opacity: 1;
+  background: var(--item-hover-bg-color);
+}
+#top-titlebar #w-close:hover {
+  background: #d9534f;
+  color: #fff;
+}
+#top-titlebar svg {
+  display: block;
+  shape-rendering: crispEdges;
+}
+#top-titlebar #w-menu-btn svg {
+  shape-rendering: auto;
+}

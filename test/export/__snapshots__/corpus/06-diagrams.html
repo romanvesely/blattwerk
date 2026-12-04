@@ -1,0 +1,30 @@
+<h1 id="diagramme">Diagramme</h1>
+<pre class="md-fences mock-cm" lang="mermaid" spellcheck="false"><code class="language-mermaid">graph TD
+  A[Start] --&gt; B{Blüte?}
+  B --&gt;|ja| C[Rosa]
+  B --&gt;|nein| D[Warten]
+</code></pre>
+<pre class="md-fences mock-cm" lang="mermaid" spellcheck="false"><code class="language-mermaid">sequenceDiagram
+  Alice-&gt;&gt;Bob: Hallo
+  Bob--&gt;&gt;Alice: Hallo zurück
+</code></pre>
+<pre class="md-fences mock-cm" lang="mermaid" spellcheck="false"><code class="language-mermaid">pie title Farben
+  &quot;Rosa&quot; : 5
+  &quot;Flieder&quot; : 3
+  &quot;Lila&quot; : 2
+</code></pre>
+<pre class="md-fences mock-cm" lang="sequence" spellcheck="false"><code class="language-sequence">Alice-&gt;Bob: Hallo Bob
+Note right of Bob: Bob denkt nach
+Bob--&gt;Alice: Hallo Alice
+</code></pre>
+<pre class="md-fences mock-cm" lang="flow" spellcheck="false"><code class="language-flow">st=&gt;start: Start
+op=&gt;operation: Gießen
+cond=&gt;condition: Trocken?
+e=&gt;end: Ende
+st-&gt;op-&gt;cond
+cond(yes)-&gt;op
+cond(no)-&gt;e
+</code></pre>
+<pre class="md-fences mock-cm" lang="mermaid" spellcheck="false"><code class="language-mermaid">graph TD
+  A --&gt; 
+</code></pre>
