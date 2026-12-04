@@ -109,7 +109,7 @@ body.bw-fullscreen #top-titlebar {
   background: var(--item-hover-bg-color);
 }
 #top-titlebar #w-close:hover {
-  background: #d9534f;
+  background: #c42b1c;
   color: #fff;
 }
 #top-titlebar svg {

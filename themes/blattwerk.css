@@ -414,10 +414,6 @@ kbd {
   background: var(--item-hover-bg-color);
   color: var(--control-text-hover-color);
 }
-#top-titlebar #w-close:hover {
-  background: #d97aa6;
-  color: #fff;
-}
 
 /* Code without ligatures: => stays =>, not ⇒ */
 code, tt, kbd, samp,
