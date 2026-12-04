@@ -46,7 +46,8 @@ test('Typing **x**: asterisks hidden outside the cursor, saving byte for byte', 
   await cursorToEnd(page)
   await clickMenu(run!.app, 'file-save')
   await expect.poll(() => winTitle(run!.app)).not.toContain('•')
-  expect(readFileSync(file).equals(original)).toBe(true)
+  // the title has no • before the save either: wait for the written file (it is not written atomically)
+  await expect.poll(() => readFileSync(file).equals(original)).toBe(true)
 
   // type a new paragraph with bold text
   await page.keyboard.press('Enter')

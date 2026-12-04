@@ -302,6 +302,7 @@ test('Rename, duplicate, CRLF line endings', async ({}, info) => {
   await expect.poll(() => readFileSync(info.outputPath('neu.md'), 'utf8')).toBe('a\r\nb\r\n')
 
   await clickMenu(app, 'file-duplicate')
-  await expect.poll(() => existsSync(info.outputPath('neu copy.md'))).toBe(true)
-  expect(readFileSync(info.outputPath('neu copy.md'), 'utf8')).toBe('a\r\nb\r\n')
+  // the copy is not written atomically: wait for its content, not only for the file
+  const copy = info.outputPath('neu copy.md')
+  await expect.poll(() => (existsSync(copy) ? readFileSync(copy, 'utf8') : null)).toBe('a\r\nb\r\n')
 })
