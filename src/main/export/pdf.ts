@@ -98,7 +98,8 @@ function readOutline(pdf: PDFDocument): Spot[] {
   return out
 }
 
-const norm = (s: string) => s.replace(/\s+/g, ' ').trim()
+// Chromium drops the space where a heading wraps ("viel mehr" becomes "vielmehr"): compare without whitespace
+const norm = (s: string) => s.replace(/\s+/g, '')
 
 /** Pairs our headings with Chromium's spots by title, in order; headings it lacks are skipped. */
 function matchSpots(headings: Heading[], spots: Spot[]): (Spot | null)[] {

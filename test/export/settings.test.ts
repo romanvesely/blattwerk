@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { PDFDocument } from 'pdf-lib'
+import { PDFDocument, PDFHexString, PDFName } from 'pdf-lib'
 import {
   addEntry, applyYamlOverrides, DEFAULT_ENTRIES, DEFAULT_SETTINGS, loadExportSettings, moveEntry, removeEntry, renameEntry,
   saveExportSettings, TEMPLATES,
@@ -122,5 +122,20 @@ describe('PDF without a window', () => {
     expect(doc.getKeywords()).toBe('x y')
     expect(warnings.length).toBe(1)
     expect(await bookmarks(pdf)).toEqual([])
+  })
+  it('a heading that wraps keeps its bookmark (Chromium drops the space at the line break)', async () => {
+    const src = await PDFDocument.create()
+    const page = src.addPage()
+    const ctx = src.context
+    const item = ctx.nextRef()
+    const root = ctx.nextRef()
+    ctx.assign(item, ctx.obj({ Title: PDFHexString.fromText('Ein langer Titel, derumbricht'), Parent: root, Dest: [page.ref, 'XYZ', 0, 700, null] }))
+    ctx.assign(root, ctx.obj({ Type: 'Outlines', First: item, Last: item, Count: 1 }))
+    src.catalog.set(PDFName.of('Outlines'), root)
+    const { pdf, warnings } = await finishPdf(await src.save(), {
+      headings: [{ level: 1, text: 'Ein langer Titel, der umbricht', id: 'x' }], bookmarks: true, title: 'T', meta: {},
+    })
+    expect(warnings).toEqual([])
+    expect(await bookmarks(pdf)).toEqual([{ title: 'Ein langer Titel, der umbricht', page: 0, depth: 0 }])
   })
 })
